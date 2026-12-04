@@ -5,6 +5,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from sqlalchemy import Select, func, select
 from sqlalchemy.orm import Session
 
+from app.contexts.ledger.application.merchant_import import BatchSummary
 from app.contexts.ledger.application.ports import PageRequest, TransactionFilter, TransactionPage
 from app.contexts.ledger.domain.import_batch import ImportBatch
 from app.contexts.ledger.domain.transaction import Transaction
@@ -26,6 +27,7 @@ def _to_domain(row: TransactionRow) -> Transaction:
         category=row.category,
         data_origin=DataOrigin(row.data_origin),
         source_batch_id=row.source_batch_id,
+        customer_token=row.customer_token,
     )
 
 
@@ -85,14 +87,62 @@ class SqlTransactionRepository:
     def save_batch(self, batch: ImportBatch, transactions: Sequence[Transaction]) -> None:
         self._s.add(ImportBatchRow(batch_id=batch.batch_id, source_name=batch.source_name,
                                    data_origin=batch.data_origin.value,
-                                   imported_at=batch.imported_at, row_count=batch.row_count))
+                                   imported_at=batch.imported_at, row_count=batch.row_count,
+                                   merchant_id=batch.merchant_id, uploaded_by=batch.uploaded_by,
+                                   file_sha256=batch.file_sha256, skipped_rows=batch.skipped_rows))
         self._s.flush()
         self._s.add_all(TransactionRow(
             transaction_id=t.transaction_id, merchant_id=t.merchant_id, occurred_at=t.occurred_at,
             amount_centimes=t.amount.centimes, channel=t.channel.value, status=t.status.value,
             category=t.category, data_origin=t.data_origin.value, source_batch_id=batch.batch_id,
+            customer_token=t.customer_token,
         ) for t in transactions)
         self._s.flush()
+
+
+    # ---- merchant uploads (ledger.application.merchant_import.UploadStore) ----
+    def existing_by_id(self, ids: Iterable[str]) -> dict[str, Transaction]:
+        """Unscoped by design: needed to refuse an ID owned by another merchant. Callers never
+        return these rows to the client, only a generic conflict message."""
+        ids = list(ids)
+        found: dict[str, Transaction] = {}
+        for i in range(0, len(ids), 500):
+            for row in self._s.scalars(
+                select(TransactionRow).where(TransactionRow.transaction_id.in_(ids[i : i + 500]))
+            ):
+                found[row.transaction_id] = _to_domain(row)
+        return found
+
+    def batch_with_hash(self, merchant_id: str, sha256: str) -> ImportBatch | None:
+        row = self._s.scalar(select(ImportBatchRow).where(
+            ImportBatchRow.merchant_id == merchant_id, ImportBatchRow.file_sha256 == sha256,
+        ).order_by(ImportBatchRow.imported_at.desc()).limit(1))
+        if row is None:
+            return None
+        return ImportBatch(row.batch_id, row.source_name, DataOrigin(row.data_origin), row.imported_at,
+                           row.row_count, row.merchant_id, row.uploaded_by, row.file_sha256, row.skipped_rows)
+
+    def merchant_category(self, merchant_id: str) -> str | None:
+        return self._s.scalar(select(MerchantRow.category).where(MerchantRow.merchant_id == merchant_id))
+
+    def batches_for(self, scope: MerchantScope) -> list[BatchSummary]:
+        """Every batch that holds this merchant's rows (seed, workbook or upload), newest first."""
+        counts = (
+            select(TransactionRow.source_batch_id, func.count().label("n"))
+            .where(TransactionRow.merchant_id == scope.merchant_id)
+            .group_by(TransactionRow.source_batch_id).subquery()
+        )
+        rows = self._s.execute(
+            select(ImportBatchRow, counts.c.n)
+            .join(counts, counts.c.source_batch_id == ImportBatchRow.batch_id)
+            .order_by(ImportBatchRow.imported_at.desc()).limit(100)
+        ).all()
+        return [BatchSummary(
+            batch_id=b.batch_id, source_name=b.source_name, data_origin=DataOrigin(b.data_origin),
+            imported_at=b.imported_at, rows_for_merchant=n, skipped_rows=b.skipped_rows or 0,
+            uploaded_by_me=b.uploaded_by == scope.user_id,
+            merchant_upload=b.merchant_id == scope.merchant_id,
+        ) for b, n in rows]
 
 
 class SqlMerchantRegistry:

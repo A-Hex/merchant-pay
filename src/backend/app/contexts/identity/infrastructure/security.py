@@ -33,3 +33,11 @@ class JwtTokenService:
             return int(jwt.decode(token, self._secret, algorithms=["HS256"])["sub"])
         except (jwt.PyJWTError, KeyError, ValueError):
             return None
+
+    def issued_at(self, token: str) -> datetime | None:
+        """When this session's token was issued, i.e. when the current session signed in."""
+        try:
+            claims = jwt.decode(token, self._secret, algorithms=["HS256"])
+            return datetime.fromtimestamp(int(claims["iat"]), UTC)
+        except (jwt.PyJWTError, KeyError, ValueError, TypeError):
+            return None

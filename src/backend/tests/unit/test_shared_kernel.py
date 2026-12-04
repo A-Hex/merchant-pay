@@ -50,3 +50,10 @@ def test_channel_parsing():
     assert Channel.parse("TPE / POS") is Channel.POS
     with pytest.raises(ValueError):
         Channel.parse("Cash")
+
+
+def test_channel_accepts_the_labels_the_app_itself_displays():
+    from app.shared.domain.enums import Channel
+    assert Channel.parse("Application mobile") is Channel.MOBILE_APP
+    assert Channel.parse("Sans contact / NFC") is Channel.CONTACTLESS
+    assert Channel.parse("Virement bancaire") is Channel.BANK_TRANSFER

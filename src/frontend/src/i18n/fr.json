@@ -1,29 +1,72 @@
 {
-  "app": { "name": "Merchant Pay", "tagline": "Pilotage intelligent de vos encaissements" },
+  "app": {
+    "name": "CEO-Pay",
+    "tagline": "Voyez vos encaissements. Comprenez votre performance. Décidez de la suite."
+  },
   "nav": {
-    "dashboard": "Tableau de bord", "transactions": "Transactions", "collections": "Encaissements",
-    "alerts": "Alertes", "simulator": "Simulateur", "insights": "Analyses", "profile": "Profil"
+    "dashboard": "Tableau de bord",
+    "transactions": "Transactions",
+    "collections": "Encaissements",
+    "alerts": "Alertes",
+    "simulator": "Simulateur",
+    "insights": "Analyses",
+    "profile": "Profil",
+    "customers": "Clients",
+    "loyalty": "Fidélité",
+    "imports": "Imports"
   },
   "auth": {
-    "title": "Connexion à votre espace marchand", "email": "Adresse e-mail", "password": "Mot de passe",
-    "submit": "Se connecter", "error": "E-mail ou mot de passe incorrect",
-    "demoHint": "Compte démo : demo@merchantpay.test / demo1234", "logout": "Déconnexion"
+    "unreachable": "Serveur injoignable. Vérifiez votre connexion et réessayez dans un instant.",
+    "forbiddenOrigin": "Requête refusée par la protection inter-sites : ouvrez l'application depuis son adresse habituelle.",
+    "serverError": "Le serveur a rencontré une erreur. Réessayez.",
+    "welcome": "Bon retour",
+    "context": "CEO-Pay · solution Merchant Pay de l'équipe UMCBOT · défi FINOVIA × ENSM × SATIM · données synthétiques",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "title": "Connexion à votre espace marchand",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "error": "E-mail ou mot de passe incorrect",
+    "demoHint": "Compte démo : demo@ceo-pay.test / demo1234",
+    "logout": "Déconnexion",
+    "throttled": "Trop de tentatives échouées. Patientez 15 minutes avant de réessayer.",
+    "forgot": "Mot de passe oublié ?",
+    "forgotHelp": "La réinitialisation en libre-service n'est pas encore activée : elle nécessite un service d'envoi d'e-mails configuré côté serveur. Contactez l'administrateur de votre espace, qui peut définir un nouveau mot de passe.",
+    "backToSite": "← Retour au site"
   },
   "filters": {
-    "from": "Du", "to": "Au", "granularity": "Granularité", "day": "Jour", "week": "Semaine",
-    "month": "Mois", "last7": "7 j", "last30": "30 j", "last90": "90 j"
+    "quick": "Périodes rapides",
+    "from": "Du",
+    "to": "Au",
+    "granularity": "Granularité",
+    "day": "Jour",
+    "week": "Semaine",
+    "month": "Mois",
+    "last7": "7 j",
+    "last30": "30 j",
+    "last90": "90 j"
   },
   "kpi": {
-    "collected": "Encaissements acceptés", "acceptedCount": "Transactions acceptées",
-    "acceptanceRate": "Taux d'acceptation", "avgTicket": "Panier moyen",
-    "vsPrevious": "vs période précédente", "newActivity": "Nouvelle activité",
-    "noActivity": "Aucune activité", "basis": "{{num}} / {{den}} tentatives",
+    "collected": "Encaissements acceptés",
+    "acceptedCount": "Transactions acceptées",
+    "acceptanceRate": "Taux d'acceptation",
+    "avgTicket": "Panier moyen",
+    "vsPrevious": "vs période précédente",
+    "newActivity": "Nouvelle activité",
+    "noActivity": "Aucune activité",
+    "basis": "{{num}} / {{den}} tentatives",
     "collectedHelp": "Somme des transactions au statut Acceptée sur la période. Refusées, annulées et remboursées sont exclues."
   },
   "dashboard": {
-    "trend": "Évolution des encaissements acceptés", "channels": "Répartition par canal",
-    "statuses": "Répartition par statut", "byCount": "Nombre", "byAmount": "Montant accepté",
-    "openLedger": "Voir les transactions", "alerts": "Alertes ouvertes",
+    "empty": "Aucune transaction sur cette période : choisissez une autre période (raccourcis 7 j / 30 j / 90 j) pour voir l'analyse.",
+    "trend": "Évolution des encaissements acceptés",
+    "channels": "Répartition par canal",
+    "statuses": "Répartition par statut",
+    "byCount": "Nombre",
+    "byAmount": "Montant accepté",
+    "openLedger": "Voir les transactions",
+    "alerts": "Alertes ouvertes",
     "seeAllAlerts": "Toutes les alertes"
   },
   "alerts": {
@@ -35,25 +78,50 @@
       "INACTIVITY": "Inactivité",
       "GOAL_PROGRESS": "Objectif mensuel"
     },
-    "state": { "open": "Ouvertes", "acknowledged": "Acquittées", "resolved": "Résolues" },
-    "severity": { "critical": "Critique", "warning": "Vigilance", "info": "Information" },
-    "observed": "Valeur observée", "baseline": "Référence", "delta": "Écart",
-    "window": "Fenêtre analysée", "days": "jours",
+    "state": {
+      "open": "Ouvertes",
+      "acknowledged": "Acquittées",
+      "resolved": "Résolues"
+    },
+    "severity": {
+      "critical": "Critique",
+      "warning": "Vigilance",
+      "info": "Information"
+    },
+    "observed": "Valeur observée",
+    "baseline": "Référence",
+    "delta": "Écart",
+    "window": "Fenêtre analysée",
+    "days": "jours",
     "evidence": "Voir les transactions concernées",
-    "acknowledge": "Acquitter", "resolve": "Résoudre",
-    "evaluate": "Relancer l'analyse", "evaluating": "Analyse en cours…",
+    "acknowledge": "Acquitter",
+    "resolve": "Résoudre",
+    "evaluate": "Relancer l'analyse",
+    "evaluating": "Analyse en cours…",
     "evaluated": "{{count}} nouvelle(s) alerte(s).",
     "empty": "Aucune alerte dans cette vue.",
     "select": "Sélectionnez une alerte pour afficher son détail.",
     "method": "Comment cette alerte est calculée",
     "methodBody": "Chaque alerte indique la règle, la fenêtre analysée, la valeur observée et sa référence. Une alerte n'est créée qu'une fois par règle et par fenêtre."
   },
-  "status": { "accepted": "Acceptée", "declined": "Refusée", "cancelled": "Annulée", "refunded": "Remboursée" },
-  "channel": {
-    "pos": "TPE / POS", "ecommerce": "E-commerce", "mobile_app": "Application mobile",
-    "contactless": "Sans contact / NFC", "bank_transfer": "Virement bancaire"
+  "status": {
+    "accepted": "Acceptée",
+    "declined": "Refusée",
+    "cancelled": "Annulée",
+    "refunded": "Remboursée"
   },
-  "origin": { "challenge_source": "Source challenge", "synthetic_demo": "Démo synthétique" },
+  "channel": {
+    "pos": "TPE / POS",
+    "ecommerce": "E-commerce",
+    "mobile_app": "Application mobile",
+    "contactless": "Sans contact / NFC",
+    "bank_transfer": "Virement bancaire"
+  },
+  "origin": {
+    "challenge_source": "Source challenge",
+    "synthetic_demo": "Démo synthétique",
+    "merchant_upload": "Import du marchand"
+  },
   "collections": {
     "title": "Encaissements par statut",
     "periodA": "Période A (analysée)",
@@ -68,6 +136,54 @@
     "empty": "Aucune transaction sur la période A."
   },
   "simulator": {
+    "lab": {
+      "title": "Laboratoire de scénarios",
+      "intro": "Comparez trois scénarios sur la même période de référence, canal par canal : chaque canal garde son propre taux d'acceptation et son panier moyen. Le pont montre ce que chaque hypothèse ajoute. Calcul déterministe, pas une prévision.",
+      "pts": "pts",
+      "scenario": {
+        "conservative": "Prudent",
+        "base": "Central",
+        "ambitious": "Ambitieux"
+      },
+      "lever": {
+        "volume": "Volume",
+        "acceptance": "Acceptation",
+        "ticket": "Panier moyen",
+        "mix": "Report de canal"
+      },
+      "from": "Depuis",
+      "to": "Vers",
+      "share": "Part déplacée (%)",
+      "noShift": "Aucun report",
+      "run": "Comparer les scénarios",
+      "examples": "Valeurs d'exemple : le scénario central reprend l'exemple +15 % du cahier des charges. Modifiez-les.",
+      "invalid": "Valeur numérique invalide dans un scénario.",
+      "error": "Scénario refusé : {{detail}}",
+      "baseline": "Référence du {{from}} au {{to}} : {{collection}} d'encaissements acceptés, {{tx}} transactions initiées, {{declined}} refusés.",
+      "current": "Actuel",
+      "collection": "Encaissement accepté",
+      "delta": "Écart vs actuel",
+      "transactions": "Transactions initiées",
+      "declined": "Valeur refusée estimée",
+      "declinedNote": "suppose que les gains d'acceptation viennent de refus en moins",
+      "goalNeed": "Croissance du volume nécessaire pour l'objectif",
+      "goalNote": "objectif mensuel {{goal}}, ramené à la durée de la période : {{period}}",
+      "goalMet": "Objectif couvert",
+      "bridgeTitle": "Pont de l'écart : {{name}}",
+      "bridgeNote": "Ordre : volume → report de canal → acceptation → panier. Les étapes s'additionnent exactement à l'écart total ; l'ordre change l'attribution, jamais le total.",
+      "capped": "Gain d'acceptation plafonné au taux de refus observé sur : {{channels}} (on ne peut pas récupérer plus de refus qu'il n'y en a).",
+      "byChannel": "Par canal (scénario / actuel)",
+      "volume": "Volume",
+      "acceptance": "Acceptation",
+      "ticket": "Panier",
+      "channelNote": "Ligne grise = période de référence.",
+      "step": {
+        "volume": "Volume",
+        "mix": "Canal",
+        "acceptance": "Acceptation",
+        "ticket": "Panier"
+      }
+    },
     "title": "Simulateur de croissance",
     "intro": "Scénario déterministe : mêmes encaissements de référence, hypothèses explicites. Ce n'est pas une prévision.",
     "volume": "Croissance du volume",
@@ -91,20 +207,883 @@
     "delta": "Écart d'encaissement",
     "assumptions": "Hypothèses utilisées",
     "goal": "Objectif mensuel",
-    "goalGap": "Écart à l'objectif",
+    "goalForPeriod": "Objectif ramené à la période",
+    "goalGap": "Écart à l'objectif de la période",
     "notForecast": "Projection arithmétique sur une base observée : ni saisonnalité ni incertitude ne sont modélisées.",
     "empty": "Aucune projection calculée pour cette période.",
     "error": "La période de référence ne contient aucun encaissement accepté : choisissez une autre période."
   },
   "tx": {
-    "search": "Rechercher un ID de transaction…", "id": "ID", "date": "Date", "amount": "Montant",
-    "channel": "Canal", "status": "Statut", "category": "Catégorie", "origin": "Origine",
-    "batch": "Lot d'import", "detail": "Détail de la transaction", "empty": "Aucune transaction ne correspond aux filtres.",
-    "results": "{{count}} résultat(s)", "prev": "Précédent", "next": "Suivant",
-    "page": "Page {{page}} / {{pages}}", "reset": "Réinitialiser", "close": "Fermer"
+    "search": "Rechercher un ID de transaction…",
+    "id": "ID",
+    "date": "Date",
+    "amount": "Montant",
+    "channel": "Canal",
+    "status": "Statut",
+    "category": "Catégorie",
+    "origin": "Origine",
+    "batch": "Lot d'import",
+    "detail": "Détail de la transaction",
+    "empty": "Aucune transaction ne correspond aux filtres.",
+    "results": "{{count}} résultat(s)",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{page}} / {{pages}}",
+    "reset": "Réinitialiser",
+    "close": "Fermer"
   },
   "common": {
-    "loading": "Chargement…", "error": "Une erreur est survenue.", "retry": "Réessayer",
-    "todo": "Module en construction", "todoBody": "Cette page fait partie du plan d'équipe (docs/TEAM_PLAN.md)."
+    "loading": "Chargement…",
+    "error": "Une erreur est survenue.",
+    "retry": "Réessayer",
+    "todo": "Module en construction",
+    "todoBody": "Cette page fait partie du plan d'équipe (docs/TEAM_PLAN.md)."
+  },
+  "insights": {
+    "title": "Radar des opportunités d'encaissement",
+    "intro": "Où se concentre la valeur des transactions refusées, canal par canal. Une transaction refusée n'est pas un revenu récupérable : c'est une valeur interrompue à examiner. Le radar indique où regarder, pas pourquoi le refus a eu lieu (aucun motif de refus dans les données).",
+    "periods": "Période : {{from}} – {{to}}, comparée à {{prevFrom}} – {{prevTo}} (même durée).",
+    "overall": "Tous canaux",
+    "byChannel": "Par canal (trié par valeur refusée)",
+    "declinedValue": "Valeur refusée",
+    "observed": "Taux observé",
+    "estimate": "Estimation [IC 90 %]",
+    "previous": "Période précédente",
+    "previousShort": "Précédente",
+    "currentShort": "Actuelle",
+    "probabilityHigher": "Probabilité que le taux de refus soit plus élevé qu'en période précédente : {{p}}",
+    "insufficient": "Données insuffisantes : au moins {{n}} tentatives requises par période (actuelle {{cur}}, précédente {{prev}}).",
+    "openDeclined": "Voir les {{n}} refus",
+    "intervalAria": "Taux de refus estimé : {{cur}} actuellement contre {{prev}} précédemment",
+    "verdict": {
+      "elevated": "Hausse probable",
+      "lower": "Baisse probable",
+      "no_clear_change": "Pas de changement net",
+      "insufficient_data": "Données insuffisantes"
+    },
+    "method": {
+      "title": "Méthode et limites",
+      "model": "Modèle Bêta-Binomial. A priori Bêta({{a}}, {{b}}), centré sur {{mean}}, équivalent à 20 tentatives fictives ; il évite de conclure sur quelques transactions.",
+      "denominator": "Taux de refus = refusées / (acceptées + refusées). Les annulées et remboursées ne sont pas des décisions d'autorisation et sont exclues.",
+      "interval": "Les intervalles affichés sont des intervalles crédibles à {{mass}} de la loi a posteriori.",
+      "decision": "« Hausse probable » si P(taux actuel > taux précédent) ≥ {{p}} ; « Baisse probable » si ≤ {{q}}.",
+      "minimum": "Aucune conclusion sous {{n}} tentatives dans l'une des deux périodes.",
+      "limits": "Signal descriptif sur données synthétiques : ce n'est ni une détection de fraude ni la preuve d'une panne d'un canal."
+    }
+  },
+  "activity": {
+    "title": "Périodes de forte et de faible activité",
+    "summary": "Jour le plus fort : {{peak}} · jour le plus calme : {{quiet}} · heure de pointe : {{hour}} (encaissements acceptés).",
+    "insufficient": "Historique trop court pour dégager un profil hebdomadaire fiable : il faut au moins {{n}} transactions acceptées sur {{days}} jours (actuellement {{have}}). Les jours ci-dessous restent exacts.",
+    "byWeekday": "Encaissement accepté moyen par jour de la semaine",
+    "byHour": "Transactions acceptées par heure",
+    "busiest": "Jours les plus forts",
+    "quietest": "Jours les plus calmes",
+    "help": "Calculé uniquement sur les transactions acceptées. La moyenne par jour de semaine divise par le nombre de fois où ce jour apparaît dans la période. Les jours sans transaction comptent comme jours calmes.",
+    "perDay": "{{tx}} transactions sur {{n}} jours",
+    "avgPerDay": "Moyenne par jour",
+    "dayTotal": "{{n}} tx"
+  },
+  "profile": {
+    "title": "Profil du commerce",
+    "merchantId": "Identifiant commerçant",
+    "timezone": "Fuseau horaire",
+    "readOnly": "Seul le propriétaire du commerce peut modifier ce profil.",
+    "displayName": "Nom du commerce",
+    "category": "Catégorie d'activité",
+    "operatingDays": "Jours d'ouverture",
+    "monthlyGoal": "Objectif mensuel d'encaissement (DZD)",
+    "monthlyGoalHelp": "Sert à l'alerte « objectif atteint » (80 % et 100 %). Laisser vide pour ne pas suivre d'objectif.",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Profil enregistré. Objectif mensuel : {{goal}}.",
+    "errors": {
+      "name": "Le nom du commerce est obligatoire.",
+      "days": "Choisissez au moins un jour d'ouverture.",
+      "goal": "Objectif invalide : saisissez un montant positif en DZD (2 décimales au plus).",
+      "server": "L'enregistrement a échoué. Vérifiez les valeurs et réessayez."
+    }
+  },
+  "pulse": {
+    "title": "Merchant Pulse : l'essentiel de la période",
+    "footer": "Chaque ligne est calculée à partir du registre des transactions : période du {{from}} au {{to}}, comparée au {{prevFrom}} – {{prevTo}}. Aucune explication n'est inventée : si les données manquent, c'est indiqué.",
+    "title_collection_up": "Encaissements en hausse",
+    "title_collection_down": "Encaissements en baisse",
+    "title_collection_stable": "Encaissements stables",
+    "title_collection_new": "Nouvelle activité",
+    "title_no_activity": "Aucune activité",
+    "title_collection_drivers": "Ce qui explique l'écart",
+    "title_declines": "Transactions refusées",
+    "title_goal_reached": "Objectif mensuel atteint",
+    "title_goal_on_track": "Objectif mensuel : dans le rythme",
+    "title_goal_behind": "Objectif mensuel : en retard",
+    "title_goal_not_set": "Objectif mensuel non défini",
+    "body": {
+      "collection_up": "{{current}} encaissés contre {{previous}} sur la période précédente ({{change}}, {{delta}}).",
+      "collection_down": "{{current}} encaissés contre {{previous}} sur la période précédente ({{change}}, {{delta}}).",
+      "collection_stable": "{{current}} encaissés contre {{previous}} ({{change}}) : variation inférieure à 5 %.",
+      "collection_new": "{{current}} encaissés ({{accepted_count}} transactions acceptées) ; aucun encaissement sur la période précédente.",
+      "no_activity": "Aucune transaction acceptée sur cette période ni sur la précédente.",
+      "collection_drivers": "Volume : {{count_previous}} → {{count_current}} transactions acceptées ({{volume_effect}}). Panier moyen : {{ticket_previous}} → {{ticket_current}} ({{ticket_effect}}). Facteur principal : {{driver}}.",
+      "declines": "{{declined}} refus sur {{attempts}} tentatives ({{rate}}, contre {{previous_rate}} précédemment), soit {{declined_amount}} de valeur refusée. Signal : {{verdict}} (probabilité de hausse {{probability_higher}}).",
+      "declines_concentration": "{{top_share}} de cette valeur concerne {{top_channel}} ({{top_amount}}, {{top_attempts}} tentatives : {{top_verdict}} pour ce canal).",
+      "goal_reached": "{{collected}} encaissés du {{month_start}} au {{as_of}}, soit {{progress}} de l'objectif de {{goal}}.",
+      "goal_on_track": "{{collected}} encaissés du {{month_start}} au {{as_of}} ({{progress}} de {{goal}}), au-dessus du rythme linéaire attendu de {{expected_by_now}}.",
+      "goal_behind": "{{collected}} encaissés du {{month_start}} au {{as_of}} ({{progress}} de {{goal}}), sous le rythme linéaire attendu de {{expected_by_now}}.",
+      "goal_needed": "Il reste {{remaining}} en {{days_left}} {{day_basis}}, soit {{daily_needed}} par jour d'ouverture.",
+      "goal_not_set": "Définissez un objectif dans le profil pour suivre votre rythme mensuel."
+    },
+    "driver": {
+      "operating": "jours d'ouverture",
+      "calendar": "jours",
+      "volume": "le nombre de transactions",
+      "ticket": "le panier moyen"
+    },
+    "next": {
+      "accepted": "Voir les transactions acceptées",
+      "declined": "Voir les refus",
+      "radar": "Ouvrir le radar",
+      "profile": "Définir l'objectif"
+    }
+  },
+  "customers": {
+    "tabs": {
+      "overview": "Vue d'ensemble",
+      "customers": "Clients",
+      "winback": "Reconquête"
+    },
+    "window": "Fenêtre d'observation",
+    "days": "{{n}} jours",
+    "daysShort": "{{n}} j",
+    "availability": {
+      "no_customer_identifier": "Analyse clients indisponible : les données de transactions ne contiennent aucun identifiant client. Les indicateurs du commerce restent disponibles normalement.",
+      "insufficient_history": "Historique insuffisant : au moins {{n}} clients identifiés sont nécessaires sur la fenêtre (actuellement {{have}}).",
+      "available": ""
+    },
+    "basis": "Fenêtre du {{from}} au {{to}} · {{customers}} clients éligibles · {{tokenised}} des {{accepted}} transactions acceptées portent un identifiant client ({{share}} de couverture).",
+    "synthetic": "Données synthétiques",
+    "privacy": "Identifiants pseudonymes aléatoires, propres à ce commerce. Aucun nom, téléphone, e-mail ni donnée de carte n'est collecté.",
+    "kpi": {
+      "repeatRate": "Taux de clients récurrents",
+      "repeatBasis": "{{num}} / {{den}} clients ont acheté au moins 2 fois",
+      "repeatHelp": "Clients avec au moins 2 transactions acceptées dans la fenêtre, divisés par les clients ayant au moins 1 transaction acceptée.",
+      "returning": "Clients revenus sur la période",
+      "inPeriod": "du {{from}} au {{to}} · {{value}} encaissés",
+      "returningHelp": "Clients ayant acheté avant la période ET de nouveau pendant la période (période du filtre global).",
+      "new": "Nouveaux clients sur la période",
+      "newValue": "{{value}} encaissés",
+      "newHelp": "Premier achat accepté jamais observé pendant la période.",
+      "atRisk": "Clients à reconquérir",
+      "atRiskValue": "{{atRisk}} à risque + {{lapsed}} perdus · {{value}} encaissés historiquement par les clients à risque",
+      "atRiskHelp": "Selon l'écart entre le silence actuel et le rythme d'achat habituel de chaque client. Bande de risque heuristique, pas une probabilité."
+    },
+    "segmentsTitle": "Segments de clients",
+    "col": {
+      "segment": "Segment",
+      "customers": "Clients",
+      "transactions": "Transactions",
+      "value": "Encaissement accepté historique",
+      "share": "Part",
+      "customer": "Client",
+      "status": "Statut de retour",
+      "recency": "Récence",
+      "recencyHelp": "Jours depuis le dernier achat accepté",
+      "frequency": "Fréquence",
+      "frequencyHelp": "Transactions acceptées dans la fenêtre",
+      "monetary": "Valeur historique",
+      "monetaryHelp": "Encaissement accepté dans la fenêtre : ni un profit ni une valeur à vie",
+      "last": "Dernier achat"
+    },
+    "segment": {
+      "new": "Nouveau",
+      "one_time": "Achat unique",
+      "active": "Actif",
+      "loyal": "Fidèle",
+      "at_risk": "À risque",
+      "lapsed": "Perdu"
+    },
+    "segmentHelp": {
+      "new": "Un seul achat, il y a moins de {{newDays}} jours",
+      "one_time": "Un seul achat, plus ancien que {{newDays}} jours : jamais revenu",
+      "active": "Client récurrent, pas encore fidèle selon les seuils",
+      "loyal": "Au moins {{loyalTx}} achats sur au moins {{loyalSpan}} jours dans la fenêtre",
+      "at_risk": "Silence nettement plus long que son rythme habituel",
+      "lapsed": "Silence très long par rapport à son rythme, et au moins 60 jours"
+    },
+    "valueNote": "Valeur historique = encaissements acceptés passés de ces clients. Ce n'est ni un revenu futur garanti, ni un profit. Les remboursements ne sont pas déduits : ils ne sont pas reliés à la vente d'origine dans ces données.",
+    "monthlyTitle": "Clients actifs par mois : nouveaux et revenus",
+    "monthlyHelp": "Un client compte comme « nouveau » le mois de son premier achat accepté. * = mois incomplet (coupé par la fenêtre ou par la date du jour) : ne pas le lire comme une baisse.",
+    "new": "Nouveaux",
+    "returning": "Revenus",
+    "method": {
+      "title": "Méthode et limites",
+      "data": "Source : transactions acceptées portant un identifiant client pseudonyme. Cet identifiant n'existe pas dans le jeu de données officiel à 7 champs : il est ajouté uniquement au jeu synthétique enrichi.",
+      "rfm": "Récence = jours depuis le dernier achat accepté ; Fréquence et Valeur = transactions et encaissement acceptés sur les {{days}} derniers jours. Les trois restent séparées.",
+      "segments": "Segments ({{version}}) : Nouveau < {{newDays}} j ; Fidèle ≥ {{loyalTx}} achats sur ≥ {{loyalSpan}} jours ; « Valeur élevée » est un simple marqueur (au-dessus du {{q}}e centile de valeur), jamais un segment : dépenser beaucoup n'est pas être fidèle.",
+      "winback": "Reconquête ({{version}}) : écart actuel comparé à l'intervalle médian du client (≥ {{personal}} intervalles), sinon à celui de l'ensemble des clients (≥ {{pooled}} intervalles). À surveiller ≥ {{watch}}×, à risque ≥ {{risk}}× et ≥ {{riskMin}} j, perdu ≥ {{lapsed}}× et ≥ {{lapsedMin}} j.",
+      "limits": "Bandes de risque heuristiques, non calibrées : aucune probabilité de départ n'est affirmée faute de données étiquetées. Un client peut aussi payer en espèces ou sans identifiant."
+    },
+    "tableTitle": "Clients (triés par valeur historique)",
+    "allSegments": "Tous les segments",
+    "allStatuses": "Tous les statuts",
+    "highValueOnly": "Valeur élevée uniquement",
+    "highValue": "Valeur élevée",
+    "noMatch": "Aucun client ne correspond à ces filtres.",
+    "pageInfo": "{{total}} clients · page {{page}} / {{pages}}",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "status": {
+      "normal": "Normal",
+      "watch": "À surveiller",
+      "at_risk": "À risque",
+      "lapsed": "Perdu",
+      "insufficient_history": "Historique insuffisant",
+      "not_repeat": "Pas encore revenu"
+    },
+    "evidence": {
+      "gap": "Dernier achat le {{last}}, il y a {{gap}} jours · {{visits}} jours d'achat observés.",
+      "baseline_personal": "Rythme habituel du client : {{median}} j (médiane de {{n}} intervalles, dispersion {{spread}} j).",
+      "baseline_pooled": "Historique personnel trop court : rythme de référence de l'ensemble des clients, {{median}} j (médiane de {{n}} intervalles, dispersion {{spread}} j).",
+      "ratio": "Silence actuel = {{ratio}} × ce rythme.",
+      "thresholds": "Seuils pour ce client : à surveiller ≥ {{watch}} j, à risque ≥ {{risk}} j, perdu ≥ {{lapsed}} j.",
+      "rule": "Règle {{version}}",
+      "notRepeat": "Un seul achat : aucun rythme établi, rien à comparer.",
+      "noBaseline": "Pas assez d'intervalles, ni personnels ni globaux, pour établir un rythme."
+    },
+    "winback": {
+      "title": "Clients à reconquérir (par priorité)",
+      "intro": "Priorité : à risque, puis à surveiller, puis perdus ; à statut égal, valeur élevée puis valeur historique. Ce sont des suggestions : aucun message n'est envoyé automatiquement.",
+      "showHidden": "Afficher les masqués ({{n}})",
+      "empty": "Aucun client à reconquérir dans cette fenêtre.",
+      "history": "{{value}} encaissés historiquement · {{n}} achats",
+      "recheck": "À revoir le {{date}} (jour où le seuil « à risque » serait atteint).",
+      "mayBeWrong": "Peut être faux si : le client paie autrement (espèces, carte non identifiée), son rythme est saisonnier, ou il a déménagé."
+    },
+    "suggestion": {
+      "service_follow_up": "Prise de contact personnelle",
+      "general_offer": "Offre générale de retour",
+      "no_action_yet": "Pas d'action pour l'instant",
+      "low_priority_offer": "Offre de reconquête, priorité basse"
+    },
+    "suggestionWhy": {
+      "service_follow_up": "Client de valeur élevée dont le silence dépasse nettement son rythme : une vérification de service vaut plus qu'une remise.",
+      "general_offer": "Silence nettement plus long que son rythme habituel.",
+      "no_action_yet": "Silence inhabituel mais pas encore critique : agir trop tôt coûte une remise inutile.",
+      "low_priority_offer": "Silence très long : une offre ne coûte rien si elle n'est pas utilisée, mais n'en attendez pas beaucoup."
+    },
+    "decision": {
+      "dismiss": "Ignoré par vous",
+      "snooze": "Reporté jusqu'au {{date}}",
+      "contacted": "Marqué comme contacté"
+    },
+    "actions": {
+      "contacted": "Marquer contacté",
+      "snooze": "Reporter 7 jours",
+      "dismiss": "Ignorer",
+      "clear": "Annuler la décision",
+      "error": "L'action n'a pas pu être enregistrée."
+    },
+    "detail": "Détail client",
+    "inWindow": "sur {{days}} jours",
+    "firstSeen": "Premier achat",
+    "lifetime": "{{n}} achats acceptés au total",
+    "evidenceTitle": "Preuve du statut de retour",
+    "byStatus": "Toutes ses transactions par statut",
+    "refundNote": "Les remboursements sont affichés à part et ne réduisent pas la valeur historique.",
+    "recent": "Transactions récentes de ce client"
+  },
+  "loyalty": {
+    "title": "Studio fidélité",
+    "hypothetical": "Programme hypothétique",
+    "intro": "Concevez un programme de points et voyez ce qu'il coûterait, et quelle hausse des ventes serait nécessaire pour le payer. Rien n'est envoyé aux clients, aucun point réel n'est émis. Les calculs utilisent uniquement les transactions acceptées des clients identifiés (identifiants pseudonymes synthétiques).",
+    "optional": "facultatif",
+    "rules": {
+      "title": "Règles du programme",
+      "points": "Points par tranche de 100 DZD",
+      "pointValue": "Valeur d'un point (DZD)",
+      "minSpend": "Achat minimum éligible (DZD)",
+      "cap": "Plafond de points par client",
+      "expiry": "Expiration des points (jours)",
+      "budget": "Budget du programme (DZD)"
+    },
+    "assumptions": {
+      "title": "Hypothèses du scénario (les vôtres)",
+      "margin": "Marge brute (%)",
+      "marginHint": "requise pour la contribution",
+      "fixedCost": "Coût fixe de campagne (DZD)",
+      "window": "Période de référence",
+      "uplift": "Hausse des ventes",
+      "redemption": "Taux d'utilisation des points",
+      "examples": "Les valeurs pré-remplies sont des exemples, pas des estimations : remplacez-les par vos propres hypothèses."
+    },
+    "scenario": {
+      "low": "Bas",
+      "base": "Central",
+      "high": "Haut"
+    },
+    "simulate": "Calculer les scénarios",
+    "saveProgram": "Enregistrer comme programme",
+    "saved": "Programme v{{v}} enregistré (pilote à partir du {{from}}).",
+    "ownerOnly": "Seul le propriétaire peut enregistrer le programme ou lancer le pilote.",
+    "unavailable": "Simulation indisponible : aucune transaction de cette période ne porte d'identifiant client. Un programme de fidélité ne peut pas être évalué sans savoir qui revient.",
+    "errors": {
+      "pointValue": "Saisissez une valeur de point positive en DZD.",
+      "amount": "Montant invalide : chiffres et 2 décimales au plus.",
+      "number": "Valeur numérique invalide.",
+      "server": "Le calcul a été refusé : vérifiez les valeurs (marge entre 0 et 100 %, taux entre 0 et 100 %)."
+    },
+    "results": {
+      "title": "Coûts et rentabilité par scénario",
+      "baseline": "Référence du {{from}} au {{to}} : {{sales}} d'encaissements acceptés de clients identifiés ({{tx}} transactions, {{customers}} clients). Le programme rend {{rate}} de l'achat éligible en valeur faciale.",
+      "assumed": "+{{u}} ventes · {{r}} utilisés",
+      "incrementalSales": "Ventes supplémentaires",
+      "incrementalNote": "hypothèse saisie, pas une prévision",
+      "points": "Points émis",
+      "liability": "Engagement en points",
+      "liabilityNote": "valeur faciale de tous les points émis",
+      "rewardCost": "Coût attendu des récompenses",
+      "existing": "dont récompenses sur des ventes déjà acquises",
+      "existingNote": "payées sur ce que les clients auraient acheté de toute façon",
+      "fixedCost": "Coût fixe de campagne",
+      "totalCost": "Coût total",
+      "gross": "Contribution brute des ventes supplémentaires",
+      "net": "Contribution nette du scénario",
+      "netNote": "marge × ventes supplémentaires − coût total ; ce n'est pas un profit comptable",
+      "breakEven": "Hausse des ventes nécessaire pour couvrir les coûts",
+      "breakEvenNote": "au taux d'utilisation de ce scénario",
+      "beDetail": "{{sales}} · ≈ {{tx}} transactions",
+      "be_margin_required": "Saisissez une marge",
+      "be_not_reachable": "Inatteignable : chaque vente en plus coûte plus en récompenses qu'elle ne rapporte en marge",
+      "overBudget": "Dépassement du budget"
+    },
+    "method": {
+      "equations": "Points = arrondi inférieur(achat ÷ 100 DZD) × points par tranche, si achat ≥ minimum, plafonnés par client. Coût = taux d'utilisation × points × valeur du point + coût fixe. Contribution nette = marge × ventes supplémentaires − coût total.",
+      "notForecast": "Un scénario n'est pas une prévision : la hausse des ventes est votre hypothèse. Aucun effet causal n'est démontré sans expérimentation (par ex. un groupe témoin).",
+      "noMargin": "Sans marge saisie, seuls les coûts et l'engagement sont calculés : aucune contribution n'est affichée."
+    },
+    "ledger": {
+      "title": "Registre de points (pilote)",
+      "intro": "Rejoue les transactions passées sous le programme enregistré pour voir les points qui auraient été gagnés. Aucun point réel n'est émis.",
+      "accrue": "Lancer le pilote",
+      "noProgram": "Aucun programme enregistré : enregistrez des règles pour lancer un pilote.",
+      "accrued": "{{earn}} gains et {{expire}} expirations ajoutés ; {{existing}} écritures déjà présentes (relancer ne crée pas de doublon).",
+      "version": "Version · début",
+      "earned": "Points gagnés",
+      "expired": "Points expirés",
+      "liability": "Engagement restant",
+      "overBudget": "L'engagement dépasse le budget de {{over}}.",
+      "empty": "Aucune écriture pour l'instant : lancez le pilote.",
+      "rules": "Écritures immuables avec clé d'idempotence (une seule par transaction et version). Le solde est toujours une somme d'écritures. Les remboursements n'annulent pas de points : ils ne sont pas reliés à la vente d'origine dans ces données.",
+      "kind": {
+        "earn": "Gain",
+        "expire": "Expiration",
+        "redeem": "Utilisation",
+        "reverse": "Annulation",
+        "adjust": "Ajustement"
+      }
+    }
+  },
+  "shell": {
+    "toggleTheme": "Changer de thème",
+    "palette": "Palette de commandes",
+    "paletteHelp": "Pages, période, thème, langue",
+    "search": "Rechercher une page ou une commande…",
+    "noResults": "Aucun résultat.",
+    "pages": "Pages",
+    "period": "Période",
+    "lastDays": "{{n}} derniers jours",
+    "preferences": "Préférences",
+    "theme": {
+      "light": "Thème clair",
+      "dark": "Thème sombre",
+      "system": "Thème du système"
+    },
+    "group": {
+      "operate": "Pilotage",
+      "analyse": "Analyse",
+      "customers": "Clients"
+    }
+  },
+  "reports": {
+    "title": "Rapports et partage",
+    "intro": "Générez une synthèse agrégée de vos encaissements pour la période sélectionnée et partagez-la avec votre comptable ou un associé. Vous choisissez le destinataire et confirmez l'envoi dans WhatsApp.",
+    "preview": "Aperçu du rapport",
+    "collectionsSummary": "Synthèse des encaissements",
+    "synthetic": "Données synthétiques de démonstration",
+    "source": "Données source du défi",
+    "merchant": "Commerce",
+    "period": "Période",
+    "generated": "Généré le",
+    "currency": "Devise",
+    "aggregatedNote": "Le rapport contient uniquement des totaux (par statut et par canal) : aucune transaction détaillée, aucun identifiant client, aucune donnée de carte. Montants bruts, avant frais : ce n'est ni un relevé de règlement ni un résultat comptable.",
+    "format": "Format",
+    "fmt": {
+      "pdf": "PDF (lecture)",
+      "csv": "CSV (tableur)"
+    },
+    "download": "Télécharger",
+    "shareWhatsApp": "Partager via WhatsApp",
+    "shareTitle": "Rapport CEO-Pay",
+    "shareText": "Synthèse des encaissements CEO-Pay (fichier joint).",
+    "state": {
+      "sheet": "Partage ouvert : choisissez le destinataire et confirmez l'envoi dans WhatsApp. CEO-Pay ne voit pas si le message est envoyé.",
+      "cancelled": "Partage annulé : rien n'a été envoyé.",
+      "fallback": "Le partage de fichier n'est pas disponible sur cet appareil : {{file}} a été téléchargé et WhatsApp s'ouvre avec un court message. Joignez le fichier manuellement avant d'envoyer.",
+      "downloaded": "{{file}} téléchargé.",
+      "error": "Le rapport n'a pas pu être généré. Réessayez."
+    },
+    "privacy": "Aucun numéro de téléphone n'est demandé ni enregistré, et aucun chiffre n'est placé dans le lien WhatsApp. Chaque export est journalisé (sans son contenu)."
+  },
+  "security": {
+    "title": "Sécurité du compte : historique de connexion",
+    "failures": "{{n}} tentative(s) échouée(s) ou bloquée(s) sur votre compte ces 30 derniers jours. Si ce n'était pas vous, changez votre mot de passe.",
+    "previous": "Connexion précédente réussie : {{date}}. Si ce n'était pas vous, signalez-le.",
+    "noPrevious": "Aucune connexion précédente enregistrée.",
+    "empty": "Aucun événement de connexion enregistré.",
+    "unknownDevice": "Appareil inconnu",
+    "outcome": {
+      "success": "Connexion réussie",
+      "failure": "Mot de passe incorrect",
+      "throttled": "Bloquée (trop de tentatives)",
+      "logout": "Déconnexion"
+    },
+    "note": "Seuls les événements de votre propre compte sont affichés ; conservés {{days}} jours. Les tentatives sur des adresses inexistantes ne sont pas enregistrées."
+  },
+  "imports": {
+    "title": "Importer des transactions",
+    "intro": "Ajoutez à votre registre les transactions exportées depuis votre portail bancaire, votre terminal de paiement ou votre logiciel de caisse. Le fichier est vérifié ligne par ligne avant tout enregistrement.",
+    "notLive": "Import de fichier uniquement : CEO-Pay n'est connecté ni à la SATIM, ni à une banque, ni à un acquéreur. Les données ne sont pas synchronisées automatiquement.",
+    "ownerOnly": "Seul le propriétaire du compte marchand peut importer des transactions. Vous pouvez vérifier un fichier et consulter l'historique.",
+    "step": {
+      "choose": "1. Choisir un fichier",
+      "check": "2. Vérification",
+      "confirm": "3. Import"
+    },
+    "drop": "Glissez-déposez un fichier .csv ou .xlsx ici",
+    "browse": "Parcourir…",
+    "limits": "5 Mo et 50 000 lignes au maximum",
+    "clear": "Retirer le fichier",
+    "upload": {
+      "unsupported_type": "Format non pris en charge : utilisez un fichier .csv ou .xlsx.",
+      "too_large": "Fichier trop volumineux (5 Mo au maximum). Découpez-le en plusieurs fichiers.",
+      "too_many_rows": "Plus de 50 000 lignes : découpez le fichier en plusieurs parties.",
+      "empty": "Le fichier est vide.",
+      "not_xlsx": "Ce fichier n'est pas un classeur .xlsx valide.",
+      "not_csv": "Ce fichier n'est pas un fichier texte CSV.",
+      "encoding": "Encodage non reconnu : enregistrez le CSV en UTF-8.",
+      "no_columns": "La première ligne doit contenir les noms de colonnes, séparés par des virgules ou des points-virgules.",
+      "duplicate_headers": "Deux colonnes portent le même nom : renommez-en une.",
+      "macros": "Les classeurs contenant des macros sont refusés par sécurité.",
+      "bad_mapping": "La correspondance des colonnes est invalide. Vérifiez vos choix.",
+      "generic": "Le fichier n'a pas pu être traité. Réessayez ou contactez le support."
+    },
+    "stats": {
+      "rows": "Lignes lues",
+      "new": "Nouvelles",
+      "skipped": "Déjà présentes",
+      "errors": "Erreurs"
+    },
+    "fileInfo": {
+      "csv": "CSV · séparateur « {{delimiter}} » · encodage {{encoding}}",
+      "sheet": "Classeur Excel · feuille « {{sheet}} »"
+    },
+    "alreadyImported": "Ce fichier identique a déjà été importé le {{date}}. Les lignes déjà présentes seront ignorées.",
+    "missing": "Colonnes obligatoires introuvables : {{fields}}. Indiquez-les ci-dessous.",
+    "mapping": {
+      "title": "Correspondance des colonnes",
+      "help": "Les colonnes sont reconnues automatiquement (en français ou en anglais). Corrigez une correspondance si nécessaire puis appliquez.",
+      "choose": "— Choisir une colonne —",
+      "none": "— Aucune —",
+      "apply": "Appliquer et revérifier"
+    },
+    "field": {
+      "transaction_id": "Identifiant de transaction",
+      "occurred_at": "Date et heure",
+      "amount": "Montant (DZD)",
+      "channel": "Canal",
+      "status": "Statut",
+      "merchant_id": "Identifiant marchand",
+      "category": "Catégorie",
+      "customer_token": "Jeton client pseudonyme"
+    },
+    "errors": {
+      "title": "Lignes à corriger ({{count}})",
+      "help": "Aucune ligne n'est importée tant qu'une erreur subsiste. Corrigez le fichier puis déposez-le à nouveau.",
+      "row": "Ligne",
+      "field": "Champ",
+      "problem": "Problème",
+      "more": "{{shown}} erreurs affichées sur {{total}}."
+    },
+    "rowError": {
+      "missing": "Valeur manquante",
+      "notNumber": "« {{value}} » n'est pas un montant valide",
+      "range": "Montant hors limites ({{value}}) : il doit être strictement positif",
+      "status": "Statut inconnu « {{value}} » (attendu : accepté, refusé, annulé, remboursé)",
+      "channel": "Canal inconnu « {{value}} » (attendu : TPE, e-commerce, mobile, sans contact, virement)",
+      "date": "Date non reconnue « {{value}} » (formats : AAAA-MM-JJ HH:MM ou JJ/MM/AAAA HH:MM)",
+      "ambiguous": "Montant ambigu « {{value}} » : écrivez-le sans séparateur de milliers (ex. 1234,50)",
+      "decimals": "Le montant « {{value}} » a plus de 2 décimales",
+      "otherMerchant": "Appartient au marchand « {{value}} » : vous ne pouvez importer que vos propres transactions",
+      "idFormat": "Identifiant invalide : 1 à 64 caractères (lettres, chiffres, . _ : / -)",
+      "duplicateRow": "Doublon de la ligne {{value}} dans ce fichier",
+      "idTaken": "Cet identifiant de transaction est déjà utilisé ; les identifiants doivent être uniques",
+      "conflict": "Déjà importée avec des valeurs différentes : l'historique n'est jamais écrasé",
+      "tooLong": "Plus de 100 caractères",
+      "token": "Jeton client invalide : utilisez un jeton aléatoire, jamais un numéro de carte ou de compte"
+    },
+    "sample": {
+      "title": "Aperçu des nouvelles transactions",
+      "note": "{{shown}} premières lignes sur {{total}} nouvelles."
+    },
+    "confirm": {
+      "ready": "{{count}} nouvelles transactions prêtes à être importées ({{skipped}} déjà présentes seront ignorées).",
+      "mapFirst": "Indiquez d'abord les colonnes obligatoires manquantes.",
+      "fixFirst": "Corrigez les lignes en erreur : rien n'est importé tant que le fichier n'est pas entièrement valide.",
+      "nothingNew": "Aucune nouvelle transaction : toutes les lignes sont déjà présentes dans votre registre.",
+      "button": "Importer {{count}} transactions",
+      "atomic": "L'import est tout ou rien : en cas d'incident, aucune ligne n'est enregistrée. Le serveur revérifie le fichier avant d'écrire."
+    },
+    "done": {
+      "title": "{{count}} transactions importées",
+      "nothing": "Aucune nouvelle transaction à importer",
+      "skipped": "{{count}} lignes déjà présentes ont été ignorées.",
+      "batch": "Lot d'import :",
+      "next": "Tableaux de bord, encaissements et rapports intègrent désormais ces transactions. Relancez l'évaluation des alertes pour les prendre en compte.",
+      "viewTx": "Voir les transactions",
+      "alerts": "Évaluer les alertes",
+      "again": "Importer un autre fichier"
+    },
+    "format": {
+      "title": "Format attendu",
+      "files": "Fichiers .csv (séparateur virgule, point-virgule ou tabulation ; UTF-8) ou .xlsx (première feuille, ou feuille « Transactions »).",
+      "required": "Colonnes obligatoires : identifiant de transaction, date et heure, montant, canal, statut.",
+      "optional": "Colonnes facultatives : identifiant marchand (doit être le vôtre), catégorie (sinon celle de votre profil).",
+      "dates": "Dates en heure locale du commerce (Africa/Algiers) : AAAA-MM-JJ HH:MM ou JJ/MM/AAAA HH:MM.",
+      "amounts": "Montants en DZD, sans séparateur de milliers, 2 décimales au plus (1500 ; 1500,50 ; 1500.50).",
+      "values": "Statuts : accepté, refusé, annulé, remboursé. Canaux : TPE, e-commerce, mobile, sans contact, virement.",
+      "rules": "Une ligne déjà importée à l'identique est ignorée ; une ligne en conflit bloque l'import. Aucune donnée de carte (PAN, CVV, PIN) n'est acceptée.",
+      "template": "Télécharger un modèle CSV"
+    },
+    "history": {
+      "title": "Historique et provenance",
+      "help": "Chaque transaction conserve son lot d'origine. Les lots de démonstration synthétique sont signalés.",
+      "empty": "Aucun lot pour ce marchand.",
+      "date": "Date",
+      "source": "Source",
+      "origin": "Origine",
+      "rows": "Lignes",
+      "skipped": "Ignorées",
+      "byYou": "· par vous"
+    }
+  },
+  "site": {
+    "meta": {
+      "title": "Intelligence financière pour les marchands"
+    },
+    "skip": "Aller au contenu",
+    "nav": {
+      "label": "Navigation du site",
+      "menu": "Menu",
+      "product": "Produit",
+      "features": "Fonctionnalités",
+      "how": "Fonctionnement",
+      "security": "Sécurité",
+      "faq": "FAQ",
+      "contact": "Contact"
+    },
+    "cta": {
+      "demo": "Demander une démonstration",
+      "signIn": "Se connecter",
+      "openApp": "Ouvrir mon espace"
+    },
+    "hero": {
+      "eyebrow": "Logiciel d'analyse pour marchands · conçu pour l'Algérie",
+      "title": "Voyez vos encaissements. Comprenez votre performance. Décidez de la suite.",
+      "subtitle": "CEO-Pay transforme les relevés de vos paiements électroniques en chiffres vérifiables, alertes expliquées et scénarios transparents — en français et en arabe.",
+      "note": "CEO-Pay est un logiciel d'analyse : il n'encaisse, ne détient ni ne transfère aucun fonds. Les données de démonstration sont synthétiques."
+    },
+    "flow": {
+      "label": "Schéma du fonctionnement",
+      "caption": "Schéma de principe — aucun chiffre réel n'est affiché sur cette page.",
+      "source": "Vos relevés de transactions",
+      "sourceBody": "Export CSV ou Excel de votre banque, TPE ou caisse",
+      "validate": "Vérification ligne par ligne",
+      "validateBody": "Import tout ou rien, doublons détectés, provenance conservée",
+      "analyse": "Indicateurs réconciliés",
+      "analyseBody": "Encaissé, refusé, annulé, remboursé — jamais mélangés",
+      "act": "Alertes et scénarios",
+      "actBody": "Chaque alerte montre ses preuves, chaque scénario ses hypothèses"
+    },
+    "product": {
+      "eyebrow": "Le produit",
+      "title": "Un poste de pilotage financier pour le commerçant",
+      "lead": "Les paiements électroniques produisent des données ; rares sont les commerces qui en tirent des décisions. CEO-Pay les rend lisibles.",
+      "see": {
+        "title": "Voir",
+        "body": "Un tableau de bord qui sépare l'argent encaissé des tentatives refusées, annulées ou remboursées, par période et par canal."
+      },
+      "understand": {
+        "title": "Comprendre",
+        "body": "Comparer deux périodes, repérer les heures creuses, suivre le taux de refus avec son incertitude — et sa méthode."
+      },
+      "decide": {
+        "title": "Décider",
+        "body": "Simuler un objectif de croissance à partir de vos propres données, avec des hypothèses visibles et modifiables."
+      }
+    },
+    "features": {
+      "eyebrow": "Fonctionnalités",
+      "title": "Ce que fait CEO-Pay aujourd'hui",
+      "lead": "Uniquement des fonctions disponibles dans l'application. Les intégrations futures sont présentées comme telles dans la FAQ.",
+      "ledger": {
+        "title": "Registre des transactions",
+        "body": "Recherche, filtres par statut, canal et période, pagination et fiche détaillée avec provenance."
+      },
+      "collections": {
+        "title": "Encaissements",
+        "body": "Montants séparés par statut et comparaison période A / période B, avec les définitions de calcul."
+      },
+      "alerts": {
+        "title": "Alertes expliquées",
+        "body": "Baisse d'encaissement, hausse des refus, inactivité, objectif atteint : chaque alerte cite ses chiffres."
+      },
+      "insights": {
+        "title": "Analyse des refus (bêta)",
+        "body": "Estimation bayésienne du taux de refus par canal, avec intervalle d'incertitude et taille d'échantillon minimale."
+      },
+      "simulator": {
+        "title": "Simulateur de croissance",
+        "body": "Scénarios prudent, central et ambitieux, pont de calcul exact et recherche d'objectif. Ce sont des projections, pas des promesses."
+      },
+      "reports": {
+        "title": "Rapports PDF et CSV",
+        "body": "Synthèse des encaissements agrégée, exportable et partageable, marquée « synthétique » lorsque c'est le cas."
+      },
+      "import": {
+        "title": "Import de fichiers",
+        "body": "CSV ou Excel avec aperçu, correspondance des colonnes, erreurs ligne par ligne et import tout ou rien."
+      },
+      "tenancy": {
+        "title": "Multi-marchand",
+        "body": "Chaque compte ne voit que les données de son commerce ; l'isolation est appliquée par le serveur."
+      }
+    },
+    "how": {
+      "eyebrow": "Fonctionnement",
+      "title": "De l'export brut à la décision, en quatre étapes",
+      "lead": "Pas d'installation de matériel, pas de connexion à vos comptes bancaires.",
+      "export": {
+        "title": "Exportez",
+        "body": "Téléchargez vos transactions depuis le portail de votre banque, votre terminal ou votre caisse (CSV ou Excel)."
+      },
+      "import": {
+        "title": "Importez",
+        "body": "Déposez le fichier : CEO-Pay reconnaît les colonnes, signale chaque ligne invalide et n'enregistre rien tant que tout n'est pas correct."
+      },
+      "analyse": {
+        "title": "Analysez",
+        "body": "Tableau de bord, encaissements, comparaisons de périodes et analyse des refus se mettent à jour."
+      },
+      "decide": {
+        "title": "Décidez",
+        "body": "Traitez les alertes, testez des scénarios et partagez un rapport agrégé."
+      },
+      "note": "Aujourd'hui, l'alimentation se fait par import de fichiers. Une connexion directe à la SATIM, à une banque ou à un acquéreur n'existe pas et nécessiterait un partenaire autorisé et un cadre réglementaire adapté."
+    },
+    "security": {
+      "eyebrow": "Sécurité et confidentialité",
+      "title": "Des garde-fous vérifiables, pas des promesses",
+      "lead": "Les protections ci-dessous sont implémentées et testées dans le code de l'application.",
+      "noFunds": {
+        "title": "Aucun flux d'argent",
+        "body": "CEO-Pay ne traite, ne détient ni ne transfère de fonds. Ce n'est pas un service de paiement."
+      },
+      "noCards": {
+        "title": "Aucune donnée de carte",
+        "body": "Ni numéro de carte (PAN), ni CVV, ni PIN, ni OTP. L'import refuse les valeurs qui ressemblent à un numéro de carte."
+      },
+      "passwords": {
+        "title": "Mots de passe protégés",
+        "body": "Hachage Argon2, limitation des tentatives de connexion et historique des connexions consultable par l'utilisateur."
+      },
+      "isolation": {
+        "title": "Isolation des marchands",
+        "body": "Le périmètre de chaque requête est déterminé côté serveur ; les données d'un autre commerce sont introuvables."
+      },
+      "sessions": {
+        "title": "Sessions sécurisées",
+        "body": "Cookie httpOnly et SameSite, refus des requêtes provenant d'autres sites, en-têtes de sécurité sur chaque réponse."
+      },
+      "audit": {
+        "title": "Traçabilité",
+        "body": "Connexions, modifications du profil, imports et exports de rapports sont journalisés, sans les montants."
+      },
+      "honesty": "Aucune certification ni agrément n'est revendiqué. Un audit de sécurité indépendant et une revue juridique sont prévus avant toute mise en production avec des données réelles."
+    },
+    "faq": {
+      "eyebrow": "Questions fréquentes",
+      "title": "Ce qu'il faut savoir",
+      "what": {
+        "q": "Qu'est-ce que CEO-Pay ?",
+        "a": "Un logiciel en ligne d'analyse financière pour les commerçants : il organise vos transactions de paiement électronique et en tire des indicateurs, des alertes et des scénarios."
+      },
+      "payments": {
+        "q": "CEO-Pay encaisse-t-il des paiements ?",
+        "a": "Non. CEO-Pay n'est ni une passerelle de paiement, ni une banque, ni un acquéreur. Il ne traite, ne détient et ne transfère aucun fonds ; il analyse des relevés que vous lui fournissez."
+      },
+      "satim": {
+        "q": "Êtes-vous connectés à la SATIM ou aux banques ?",
+        "a": "Non. Aucune connexion directe n'existe aujourd'hui. Une telle intégration exigerait un partenaire autorisé, des accès officiels et une validation réglementaire ; elle n'est donc présentée que comme une perspective."
+      },
+      "data": {
+        "q": "Quelles données dois-je fournir ?",
+        "a": "Pour chaque transaction : un identifiant, la date et l'heure, le montant en DZD, le canal et le statut. Aucune donnée de carte et aucune donnée nominative de vos clients n'est nécessaire."
+      },
+      "formats": {
+        "q": "Quels formats de fichiers sont acceptés ?",
+        "a": "CSV (UTF-8, séparateur virgule ou point-virgule) et Excel .xlsx, jusqu'à 5 Mo et 50 000 lignes par fichier. Un modèle est téléchargeable dans l'application."
+      },
+      "synthetic": {
+        "q": "Les chiffres de la démonstration sont-ils réels ?",
+        "a": "Non. Les comptes de démonstration utilisent des données synthétiques générées pour l'occasion, signalées comme telles dans l'application et dans les rapports."
+      },
+      "insights": {
+        "q": "Une alerte signifie-t-elle une fraude ?",
+        "a": "Non. Les alertes et l'analyse des refus signalent des écarts statistiques à examiner. Elles affichent leurs chiffres, leur méthode et leurs limites ; elles ne constituent ni une preuve ni un diagnostic."
+      },
+      "security": {
+        "q": "Comment mes données sont-elles protégées ?",
+        "a": "Chaque marchand ne voit que ses propres données, les mots de passe sont hachés, les sessions sont protégées et les actions sensibles sont journalisées. Voir la section Sécurité ci-dessus."
+      },
+      "languages": {
+        "q": "Quelles langues sont disponibles ?",
+        "a": "Le français et l'arabe, avec une mise en page de droite à gauche complète pour l'arabe."
+      }
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Demander une démonstration",
+      "lead": "Laissez vos coordonnées : l'équipe vous recontacte pour présenter le produit sur des données de démonstration.",
+      "what": "Votre demande est enregistrée et traitée par l'équipe CEO-Pay. Nous n'utilisons ces informations que pour vous répondre.",
+      "reasons": {
+        "demo": "Une présentation guidée de l'application",
+        "pilot": "Un échange sur un pilote avec vos propres exports",
+        "questions": "Des réponses sur les données, la sécurité et les limites actuelles"
+      },
+      "direct": "Contact direct",
+      "form": {
+        "name": "Nom et prénom",
+        "organization": "Commerce ou organisation",
+        "email": "E-mail professionnel",
+        "phone": "Téléphone",
+        "message": "Message",
+        "messageHint": "Activité, nombre de points de vente, questions…",
+        "optional": "facultatif",
+        "consent": "J'accepte que ces informations soient utilisées pour me recontacter, conformément à la",
+        "submit": "Envoyer la demande",
+        "sentTitle": "Demande envoyée",
+        "sentBody": "Merci. Votre demande a bien été enregistrée ; l'équipe vous recontactera.",
+        "another": "Envoyer une autre demande",
+        "errors": {
+          "name": "Indiquez votre nom.",
+          "organization": "Indiquez votre commerce ou organisation.",
+          "email": "Saisissez une adresse e-mail valide.",
+          "phone": "Numéro de téléphone invalide.",
+          "consent": "Votre accord est nécessaire pour être recontacté.",
+          "tooMany": "Trop de demandes envoyées depuis cette connexion. Réessayez plus tard.",
+          "invalid": "Certains champs sont invalides. Vérifiez le formulaire.",
+          "server": "L'envoi a échoué. Réessayez dans un instant.",
+          "network": "Connexion impossible. Vérifiez votre réseau et réessayez."
+        }
+      }
+    },
+    "footer": {
+      "about": "Logiciel d'analyse financière pour les marchands. Ne traite, ne détient ni ne transfère aucun fonds.",
+      "product": "Produit",
+      "company": "Contact",
+      "legal": "Informations légales",
+      "disclaimer": "Les comptes de démonstration utilisent des données synthétiques. Aucune intégration SATIM ou bancaire n'est active."
+    },
+    "legal": {
+      "draft": "Document provisoire à faire valider par un conseil juridique avant toute mise en production.",
+      "toComplete": "À compléter par l'éditeur",
+      "notice": {
+        "title": "Mentions légales",
+        "entity": "Éditeur",
+        "address": "Adresse",
+        "registration": "Immatriculation",
+        "contact": "Contact",
+        "s1": {
+          "h": "Objet du service",
+          "p": "CEO-Pay est un logiciel d'analyse financière destiné aux commerçants. Il n'est ni un établissement de paiement, ni une banque, ni un acquéreur, et ne traite aucun flux financier."
+        },
+        "s2": {
+          "h": "Hébergement",
+          "p": "Les informations relatives à l'hébergeur sont communiquées par l'éditeur lors du déploiement en production."
+        },
+        "s3": {
+          "h": "Propriété intellectuelle",
+          "p": "Le code source de l'application est distribué sous licence MIT par ses contributeurs ; les composants tiers conservent leurs propres licences."
+        }
+      },
+      "privacy": {
+        "title": "Politique de confidentialité",
+        "s1": {
+          "h": "Données traitées",
+          "p": "Compte utilisateur (adresse e-mail, mot de passe haché), historique de connexion (date, adresse IP, type de navigateur), transactions importées par le marchand (identifiant, date, montant, canal, statut, catégorie) et demandes de démonstration envoyées via le site."
+        },
+        "s2": {
+          "h": "Données exclues",
+          "p": "Aucune donnée de carte (numéro, CVV, PIN, OTP) ni aucune donnée nominative des clients finaux n'est demandée ou conservée. L'import refuse les valeurs qui ressemblent à un numéro de carte."
+        },
+        "s3": {
+          "h": "Finalités",
+          "p": "Fournir le service d'analyse au marchand, sécuriser l'accès (prévention des intrusions, journal de connexion) et répondre aux demandes de contact."
+        },
+        "s4": {
+          "h": "Durées de conservation",
+          "p": "L'historique de connexion est conservé 90 jours. Les transactions importées sont conservées pendant la durée du service ou jusqu'à demande de suppression par le marchand."
+        },
+        "s5": {
+          "h": "Accès et cloisonnement",
+          "p": "Chaque marchand n'accède qu'à ses propres données ; ce cloisonnement est appliqué par le serveur. Les données ne sont ni vendues ni partagées à des fins publicitaires."
+        },
+        "s6": {
+          "h": "Cadre légal",
+          "p": "Le traitement doit respecter la réglementation algérienne applicable à la protection des données à caractère personnel, notamment la loi n° 18-07 du 10 juin 2018. Les formalités requises sont à accomplir par l'éditeur avant la mise en production."
+        },
+        "s7": {
+          "h": "Vos droits",
+          "p": "Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à l'adresse de contact indiquée dans les mentions légales."
+        }
+      },
+      "terms": {
+        "title": "Conditions d'utilisation",
+        "s1": {
+          "h": "Service",
+          "p": "CEO-Pay fournit des outils d'analyse des transactions fournies par le marchand. Il ne réalise aucune opération de paiement."
+        },
+        "s2": {
+          "h": "Compte",
+          "p": "Le marchand est responsable de la confidentialité de ses identifiants et des fichiers qu'il importe."
+        },
+        "s3": {
+          "h": "Exactitude des données",
+          "p": "Les indicateurs dépendent des données importées. Le marchand reste responsable de leur exactitude et de leur rapprochement avec ses relevés officiels."
+        },
+        "s4": {
+          "h": "Projections et alertes",
+          "p": "Les simulations sont des scénarios fondés sur des hypothèses, pas des prévisions garanties. Les alertes signalent des écarts statistiques et ne constituent ni un conseil financier ni une preuve de fraude."
+        },
+        "s5": {
+          "h": "Disponibilité",
+          "p": "Le service est fourni en l'état ; aucun niveau de service n'est garanti à ce stade."
+        },
+        "s6": {
+          "h": "Évolution",
+          "p": "Ces conditions sont provisoires et seront complétées avant toute offre commerciale."
+        }
+      }
+    }
   }
 }

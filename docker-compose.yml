@@ -17,7 +17,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://merchantpay:merchantpay@db:5432/merchantpay
       JWT_SECRET: ${JWT_SECRET:-dev-only-insecure-secret-change-me-in-env}
-      CORS_ORIGINS: '["http://localhost:5173"]'
+      CORS_ORIGINS: '["http://localhost:5173", "https://localhost:5173"]'
       DATA_DIR: /data
       # Freeze "today" (synthetic + workbook data end 2026-11-20) so KPIs, alert windows
       # and the simulator stay reproducible. Override DEMO_TODAY to use the real clock.

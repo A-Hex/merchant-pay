@@ -67,8 +67,10 @@ _CHANNEL_ALIASES = {
     "pos": Channel.POS, "tpe": Channel.POS, "tpepos": Channel.POS, "postpe": Channel.POS,
     "ecommerce": Channel.ECOMMERCE, "online": Channel.ECOMMERCE, "web": Channel.ECOMMERCE,
     "mobileapp": Channel.MOBILE_APP, "mobile": Channel.MOBILE_APP, "app": Channel.MOBILE_APP,
+    "applicationmobile": Channel.MOBILE_APP, "paiementmobile": Channel.MOBILE_APP,
     "contactless": Channel.CONTACTLESS, "nfc": Channel.CONTACTLESS,
     "contactlessnfc": Channel.CONTACTLESS, "sanscontact": Channel.CONTACTLESS,
+    "sanscontactnfc": Channel.CONTACTLESS,
     "banktransfer": Channel.BANK_TRANSFER, "transfer": Channel.BANK_TRANSFER,
     "virement": Channel.BANK_TRANSFER, "virementbancaire": Channel.BANK_TRANSFER,
 }
@@ -77,3 +79,4 @@ _CHANNEL_ALIASES = {
 class DataOrigin(StrEnum):
     CHALLENGE_SOURCE = "challenge_source"
     SYNTHETIC_DEMO = "synthetic_demo"
+    MERCHANT_UPLOAD = "merchant_upload"  # a file the signed-in merchant imported (not a live feed)

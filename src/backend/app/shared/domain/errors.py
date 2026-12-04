@@ -22,3 +22,23 @@ class InvalidCredentials(DomainError):
 
 class InvalidStateTransition(DomainError):
     """Aggregate state machine refused a transition (-> 409)."""
+
+
+class TooManyAttempts(DomainError):
+    """Throttled (-> 429 with Retry-After)."""
+
+    def __init__(self, retry_after_seconds: int) -> None:
+        super().__init__("Too many failed login attempts. Try again later.")
+        self.retry_after_seconds = retry_after_seconds
+
+
+class InvalidUpload(DomainError):
+    """An uploaded file cannot be read at all (-> 422). `code` lets the UI show a translated message."""
+
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(message)
+        self.code = code
+
+
+class PayloadTooLarge(DomainError):
+    """Request body over the endpoint's limit (-> 413)."""

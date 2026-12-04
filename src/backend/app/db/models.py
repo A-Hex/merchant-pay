@@ -4,7 +4,7 @@ The full schema for all contexts is defined up front so the two developers never
 create conflicting Alembic revisions on the hackathon day.
 """
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 from sqlalchemy import (
     JSON,
@@ -17,6 +17,7 @@ from sqlalchemy import (
     Numeric,
     String,
     Text,
+    UniqueConstraint,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -59,6 +60,11 @@ class ImportBatchRow(Base):
     data_origin: Mapped[str] = mapped_column(String(32))
     imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     row_count: Mapped[int] = mapped_column(Integer)
+    # merchant-facing uploads only (seed/workbook batches leave these empty)
+    merchant_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    uploaded_by: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    file_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    skipped_rows: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
 
 class TransactionRow(Base):
@@ -74,8 +80,11 @@ class TransactionRow(Base):
     category: Mapped[str] = mapped_column(String(100))
     data_origin: Mapped[str] = mapped_column(String(32))
     source_batch_id: Mapped[str] = mapped_column(ForeignKey("import_batches.batch_id"))
+    # optional pseudonymous merchant-scoped customer reference (enriched synthetic data only)
+    customer_token: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
-    __table_args__ = (Index("ix_transactions_merchant_time", "merchant_id", "occurred_at"),)
+    __table_args__ = (Index("ix_transactions_merchant_time", "merchant_id", "occurred_at"),
+                      Index("ix_transactions_merchant_customer", "merchant_id", "customer_token"))
 
 
 class AlertRow(Base):
@@ -116,4 +125,96 @@ class AuditEventRow(Base):
     actor_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     action: Mapped[str] = mapped_column(String(64))
     entity_ref: Mapped[str] = mapped_column(String(255))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class CustomerActionRow(Base):
+    """Append-only log of the merchant's win-back decisions; latest row per customer = current state."""
+
+    __tablename__ = "customer_actions"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    merchant_id: Mapped[str] = mapped_column(ForeignKey("merchants.merchant_id"))
+    customer_token: Mapped[str] = mapped_column(String(64))
+    action: Mapped[str] = mapped_column(String(16))  # dismiss | snooze | contacted | clear
+    snooze_until: Mapped[date | None] = mapped_column(Date, nullable=True)
+    actor_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+    __table_args__ = (Index("ix_customer_actions_lookup", "merchant_id", "customer_token", "created_at"),)
+
+
+class LoyaltyProgramRow(Base):
+    """Versioned, hypothetical programme rules. A change creates a new version (never an update)."""
+
+    __tablename__ = "loyalty_programs"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    merchant_id: Mapped[str] = mapped_column(ForeignKey("merchants.merchant_id"))
+    version: Mapped[int] = mapped_column(Integer)
+    rules: Mapped[dict] = mapped_column(JSON)
+    effective_from: Mapped[date] = mapped_column(Date)
+    created_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+    __table_args__ = (UniqueConstraint("merchant_id", "version", name="uq_loyalty_program_version"),)
+
+
+class LoyaltyLedgerEntryRow(Base):
+    """Immutable points ledger. The unique idempotency key makes accrual safe to replay."""
+
+    __tablename__ = "loyalty_ledger_entries"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    merchant_id: Mapped[str] = mapped_column(ForeignKey("merchants.merchant_id"))
+    program_version: Mapped[int] = mapped_column(Integer)
+    customer_token: Mapped[str] = mapped_column(String(64))
+    kind: Mapped[str] = mapped_column(String(16))
+    points: Mapped[int] = mapped_column(Integer)
+    occurred_on: Mapped[date] = mapped_column(Date)
+    source_transaction_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    idempotency_key: Mapped[str] = mapped_column(String(160))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+    __table_args__ = (
+        UniqueConstraint("merchant_id", "idempotency_key", name="uq_loyalty_ledger_idempotency"),
+        Index("ix_loyalty_ledger_merchant_version", "merchant_id", "program_version"),
+    )
+
+
+class LoyaltyScenarioRunRow(Base):
+    """Audit of each loyalty simulation: the exact inputs and results the merchant saw."""
+
+    __tablename__ = "loyalty_scenario_runs"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    merchant_id: Mapped[str] = mapped_column(ForeignKey("merchants.merchant_id"), index=True)
+    created_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    inputs: Mapped[dict] = mapped_column(JSON)
+    results: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class LoginEventRow(Base):
+    """Per-user authentication history (success, failure, throttled, logout). Pruned after 90 days."""
+
+    __tablename__ = "login_events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    outcome: Mapped[str] = mapped_column(String(16))
+    occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    ip: Mapped[str] = mapped_column(String(64))
+    user_agent: Mapped[str] = mapped_column(String(300))
+
+    __table_args__ = (Index("ix_login_events_user_time", "user_id", "occurred_at"),)
+
+
+class DemoRequestRow(Base):
+    """A request-a-demo message from the public website. Read by the team (see docs/OPERATIONS.md)."""
+
+    __tablename__ = "demo_requests"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String(120))
+    organization: Mapped[str] = mapped_column(String(160))
+    email: Mapped[str] = mapped_column(String(254))
+    phone: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    message: Mapped[str] = mapped_column(Text, default="")
+    locale: Mapped[str] = mapped_column(String(8), default="fr")
+    status: Mapped[str] = mapped_column(String(16), default="new")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

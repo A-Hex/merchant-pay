@@ -1,0 +1,7 @@
+Transaction ID;Date;Montant;Canal;Statut;Catégorie
+SAMPLE-0001;2026-09-14 09:12;1850,00;TPE;Accepté;Épicerie
+SAMPLE-0002;2026-09-14 10:40;620,50;Sans contact;Accepté;Épicerie
+SAMPLE-0003;2026-09-14 11:05;4300,00;E-commerce;Refusé;Épicerie
+SAMPLE-0004;2026-09-15 17:22;2200,00;TPE;Accepté;Épicerie
+SAMPLE-0005;2026-09-15 18:03;950,00;Application mobile;Annulé;Épicerie
+SAMPLE-0006;2026-09-16 12:30;3100,00;Virement;Accepté;Épicerie

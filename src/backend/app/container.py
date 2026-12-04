@@ -22,21 +22,54 @@ from app.contexts.alerts.application.manage_alerts import (
 from app.contexts.alerts.infrastructure.sql_alert_repository import SqlAlertRepository
 from app.contexts.analytics.application.get_collections import GetCollectionsSummary
 from app.contexts.analytics.application.get_dashboard import GetDashboard
+from app.contexts.analytics.application.get_insights import (
+    GetActivityProfile,
+    GetDeclineRadar,
+    GetPulse,
+)
+from app.contexts.customers.application.use_cases import (
+    GetCustomer,
+    GetCustomerOverview,
+    GetReengagement,
+    ListCustomers,
+    RecordDecision,
+)
+from app.contexts.customers.infrastructure.sql_decision_repository import SqlDecisionRepository
 from app.contexts.identity.application.use_cases import (
     Authenticate,
+    GetLoginHistory,
     GetMe,
+    RecordLoginEvent,
     ResolveScope,
     UpdateMerchantProfile,
 )
+from app.contexts.identity.infrastructure.login_throttle import LoginThrottle
 from app.contexts.identity.infrastructure.security import Argon2PasswordHasher, JwtTokenService
 from app.contexts.identity.infrastructure.sql_repositories import (
     SqlAccessRepository,
+    SqlAuditLog,
+    SqlLoginHistory,
     SqlMerchantRepository,
     SqlUserRepository,
 )
+from app.contexts.ledger.application.merchant_import import AnalyzeUpload, CommitUpload, ListImports
 from app.contexts.ledger.application.queries import GetTransaction, SearchTransactions
 from app.contexts.ledger.infrastructure.sql_transaction_repository import SqlTransactionRepository
-from app.contexts.simulation.application.run_simulation import RunGrowthSimulation
+from app.contexts.loyalty.application.use_cases import (
+    AccruePilot,
+    GetLedger,
+    GetProgram,
+    ListSimulations,
+    RunLoyaltySimulation,
+    SaveProgram,
+)
+from app.contexts.loyalty.infrastructure.sql_repositories import (
+    SqlLedgerRepository,
+    SqlProgramRepository,
+    SqlSimulationRunRepository,
+)
+from app.contexts.reports.application.use_cases import GenerateCollectionsReport
+from app.contexts.simulation.application.run_simulation import RunGrowthSimulation, RunScenarioLab
 from app.contexts.simulation.infrastructure.sql_scenario_repository import SqlScenarioRunRepository
 from app.db.session import make_engine, make_session_factory
 from app.shared.domain.merchant_scope import MerchantScope
@@ -82,7 +115,27 @@ def get_token_service(settings: Settings = Depends(get_settings)) -> JwtTokenSer
 # ---- identity ----------------------------------------------------------------
 def get_authenticate(db: Session = Depends(get_db), hasher=Depends(get_password_hasher),
                      tokens=Depends(get_token_service)) -> Authenticate:
-    return Authenticate(SqlUserRepository(db), hasher, tokens)
+    return Authenticate(SqlUserRepository(db), hasher, tokens, SqlAuditLog(db))
+
+
+def get_login_throttle(request: Request) -> LoginThrottle:
+    """One throttle per app instance (created in main.create_app), so tests stay isolated."""
+    return request.app.state.login_throttle
+
+
+def get_login_history(db: Session = Depends(get_db)) -> SqlLoginHistory:
+    """Own short-lived sessions on the request's engine: events survive a failed request's rollback."""
+    bind = db.get_bind()
+    return SqlLoginHistory(lambda: Session(bind=bind))
+
+
+def get_record_login_event(db: Session = Depends(get_db),
+                           history: SqlLoginHistory = Depends(get_login_history)) -> RecordLoginEvent:
+    return RecordLoginEvent(SqlUserRepository(db), history)
+
+
+def get_login_history_uc(history: SqlLoginHistory = Depends(get_login_history)) -> GetLoginHistory:
+    return GetLoginHistory(history)
 
 
 def get_current_user_id(request: Request, tokens=Depends(get_token_service)) -> int:
@@ -91,6 +144,12 @@ def get_current_user_id(request: Request, tokens=Depends(get_token_service)) -> 
     if user_id is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Not authenticated")
     return user_id
+
+
+def get_session_started(request: Request, tokens=Depends(get_token_service)) -> datetime | None:
+    """When the current session signed in (the token's iat), or None without a valid session."""
+    token = request.cookies.get(SESSION_COOKIE)
+    return tokens.issued_at(token) if token else None
 
 
 def get_scope(
@@ -110,10 +169,15 @@ def get_merchant_repository(db: Session = Depends(get_db)) -> SqlMerchantReposit
     return SqlMerchantRepository(db)
 
 
+def get_audit_log(db: Session = Depends(get_db)) -> SqlAuditLog:
+    return SqlAuditLog(db)
+
+
 def get_update_merchant_profile(
     merchants: SqlMerchantRepository = Depends(get_merchant_repository),
+    audit: SqlAuditLog = Depends(get_audit_log),
 ) -> UpdateMerchantProfile:
-    return UpdateMerchantProfile(merchants)
+    return UpdateMerchantProfile(merchants, audit)
 
 
 # ---- ledger -------------------------------------------------------------------
@@ -129,6 +193,23 @@ def get_get_transaction(repo=Depends(get_transaction_repository)) -> GetTransact
     return GetTransaction(repo)
 
 
+def get_upload_store(db: Session = Depends(get_db)) -> SqlTransactionRepository:
+    return SqlTransactionRepository(db)
+
+
+def get_analyze_upload(store=Depends(get_upload_store)) -> AnalyzeUpload:
+    return AnalyzeUpload(store)
+
+
+def get_commit_upload(store=Depends(get_upload_store),
+                      audit: SqlAuditLog = Depends(get_audit_log)) -> CommitUpload:
+    return CommitUpload(store, audit)
+
+
+def get_list_imports(store=Depends(get_upload_store)) -> ListImports:
+    return ListImports(store)
+
+
 # ---- analytics ----------------------------------------------------------------
 def get_dashboard_uc(repo=Depends(get_transaction_repository)) -> GetDashboard:
     # analytics.TransactionReader port <- ledger SQL adapter
@@ -139,6 +220,19 @@ def get_collections_summary(
     repo=Depends(get_transaction_repository),
 ) -> GetCollectionsSummary:
     return GetCollectionsSummary(repo)
+
+
+def get_decline_radar(repo=Depends(get_transaction_repository)) -> GetDeclineRadar:
+    return GetDeclineRadar(repo)
+
+
+def get_activity_profile(repo=Depends(get_transaction_repository)) -> GetActivityProfile:
+    return GetActivityProfile(repo)
+
+
+def get_pulse_uc(repo=Depends(get_transaction_repository),
+                 merchants: SqlMerchantRepository = Depends(get_merchant_repository)) -> GetPulse:
+    return GetPulse(repo, merchants)
 
 
 # ---- alerts -------------------------------------------------------------------
@@ -180,3 +274,89 @@ def get_run_growth_simulation(
     merchants: SqlMerchantRepository = Depends(get_merchant_repository),
 ) -> RunGrowthSimulation:
     return RunGrowthSimulation(transactions, scenarios, merchants)
+
+
+def get_run_scenario_lab(
+    transactions: SqlTransactionRepository = Depends(get_transaction_repository),
+    scenarios: SqlScenarioRunRepository = Depends(get_scenario_repository),
+    merchants: SqlMerchantRepository = Depends(get_merchant_repository),
+) -> RunScenarioLab:
+    return RunScenarioLab(transactions, scenarios, merchants)
+
+
+# ---- customers (loyalty intelligence, win-back) ------------------------------------------------
+def get_decision_repository(db: Session = Depends(get_db)) -> SqlDecisionRepository:
+    return SqlDecisionRepository(db)
+
+
+def get_customer_overview_uc(repo=Depends(get_transaction_repository)) -> GetCustomerOverview:
+    return GetCustomerOverview(repo)
+
+
+def get_list_customers_uc(repo=Depends(get_transaction_repository)) -> ListCustomers:
+    return ListCustomers(repo)
+
+
+def get_customer_detail_uc(repo=Depends(get_transaction_repository),
+                           decisions=Depends(get_decision_repository)) -> GetCustomer:
+    return GetCustomer(repo, decisions)
+
+
+def get_reengagement_uc(repo=Depends(get_transaction_repository),
+                        decisions=Depends(get_decision_repository)) -> GetReengagement:
+    return GetReengagement(repo, decisions)
+
+
+def get_record_decision_uc(repo=Depends(get_transaction_repository),
+                           decisions=Depends(get_decision_repository),
+                           audit=Depends(get_audit_log)) -> RecordDecision:
+    return RecordDecision(repo, decisions, audit)
+
+
+# ---- loyalty (programme, simulator, pilot ledger) ----------------------------------------------
+def get_program_repository(db: Session = Depends(get_db)) -> SqlProgramRepository:
+    return SqlProgramRepository(db)
+
+
+def get_ledger_repository(db: Session = Depends(get_db)) -> SqlLedgerRepository:
+    return SqlLedgerRepository(db)
+
+
+def get_simulation_run_repository(db: Session = Depends(get_db)) -> SqlSimulationRunRepository:
+    return SqlSimulationRunRepository(db)
+
+
+def get_loyalty_program_uc(programs=Depends(get_program_repository)) -> GetProgram:
+    return GetProgram(programs)
+
+
+def get_save_loyalty_program_uc(programs=Depends(get_program_repository),
+                                audit=Depends(get_audit_log)) -> SaveProgram:
+    return SaveProgram(programs, audit)
+
+
+def get_run_loyalty_simulation_uc(repo=Depends(get_transaction_repository),
+                                  runs=Depends(get_simulation_run_repository)) -> RunLoyaltySimulation:
+    return RunLoyaltySimulation(repo, runs)
+
+
+def get_list_loyalty_simulations_uc(runs=Depends(get_simulation_run_repository)) -> ListSimulations:
+    return ListSimulations(runs)
+
+
+def get_accrue_pilot_uc(programs=Depends(get_program_repository), ledger=Depends(get_ledger_repository),
+                        repo=Depends(get_transaction_repository),
+                        audit=Depends(get_audit_log)) -> AccruePilot:
+    return AccruePilot(programs, ledger, repo, audit)
+
+
+def get_ledger_uc(programs=Depends(get_program_repository),
+                  ledger=Depends(get_ledger_repository)) -> GetLedger:
+    return GetLedger(programs, ledger)
+
+
+# ---- reports (aggregated, merchant-scoped exports) ----------------------------------------------
+def get_collections_report_uc(repo=Depends(get_transaction_repository),
+                              merchants: SqlMerchantRepository = Depends(get_merchant_repository),
+                              audit=Depends(get_audit_log)) -> GenerateCollectionsReport:
+    return GenerateCollectionsReport(repo, merchants, audit)

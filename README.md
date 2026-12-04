@@ -1,11 +1,20 @@
-# Merchant Pay: Intelligent Merchant Financial Management
+# CEO-Pay: the merchant's financial command center
 
-> **FINOVIA × ENSM × SATIM challenge.** A merchant-facing web app that turns electronic payment
+**See your collections. Understand your performance. Decide what comes next.**
+
+*CEO-Pay — Merchant Pay solution by **UMCBOT** for FINOVIA × ENSM × SATIM.*
+
+> **FINOVIA × ENSM × SATIM *Merchant Pay* challenge.** CEO-Pay is a merchant-facing web app that turns electronic payment
 > records into reliable collection visibility, explainable alerts and transparent growth scenarios.
 
 **Design thesis:** make the financial core *boringly correct* and the intelligence *unusually
 honest*. Every KPI reconciles with the ledger, every alert shows its evidence, and every scenario
-shows its assumptions. Full specification: [`docs/blueprint.pdf`](docs/blueprint.pdf).
+shows its assumptions. Full specification: [`docs/blueprint.pdf`](docs/blueprint.pdf). Critical review and delivery plan:
+[`docs/CEO_PAY_REVIEW.md`](docs/CEO_PAY_REVIEW.md).
+
+*Naming:* the product is **CEO-Pay**; the challenge is *Merchant Pay*. Technical identifiers keep the
+original name (`merchantpay` database and package names) so existing
+volumes, scripts and lockfiles keep working.
 
 ## Contents
 1. [Quickstart](#1-quickstart)
@@ -29,10 +38,15 @@ shows its assumptions. Full specification: [`docs/blueprint.pdf`](docs/blueprint
 
 ```bash
 make install                                          # backend (uv) + frontend (npm) dependencies
-make up seed                                          # Postgres + API on :8000, then load demo data
+make up seed                                          # Postgres + API on :8000, then WIPE + load demo data (first install only)
 cp src/frontend/.env.example src/frontend/.env.local  # freezes "today" at 2026-11-20 for the demo
 make dev-front                                        # web app on http://localhost:5173
 ```
+
+**HTTPS locally:** `make certs` once (uses [mkcert](https://github.com/FiloSottile/mkcert) if installed,
+otherwise a self-signed certificate the browser asks you to accept once), then `make dev-front-https`
+→ https://localhost:5173. Certificates go to `certs/` (git-ignored). Production TLS belongs on the
+reverse proxy: see [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
 
 | URL | What |
 |---|---|
@@ -48,13 +62,13 @@ reproducible; override `DEMO_TODAY` to evaluate against the real date.
 **Challenge workbook:** drop `Inventory_Report_Template.xlsx` into `data/source/` and run `make seed`
 again. The importer prints a row-by-row report if anything is invalid.
 
-### Demo accounts (synthetic data only, password `demo1234`)
+### Demo accounts (synthetic data only, password `demo1234`; local demo databases only, never production)
 
 | Email | Merchant | Use it to show |
 |---|---|---|
-| `demo@merchantpay.test` | `M-DEMO-01` Épicerie Démo Boumerdès | main demo: ~2,150 transactions with a planted collection drop and decline spike on 7–20 Nov |
-| `demo2@merchantpay.test` | `M-DEMO-02` Restaurant Démo | tenant isolation (sees different data) |
-| `owner@merchantpay.test` | first merchant of the workbook | real challenge data (only after the workbook is imported) |
+| `demo@ceo-pay.test` | `M-DEMO-01` Épicerie Démo Boumerdès | main demo: ~2,150 transactions with a planted collection drop and decline spike on 7–20 Nov |
+| `demo2@ceo-pay.test` | `M-DEMO-02` Restaurant Démo | tenant isolation (sees different data) |
+| `owner@ceo-pay.test` | first merchant of the workbook | real challenge data (only after the workbook is imported) |
 
 ---
 
@@ -65,14 +79,22 @@ The six required modules from the blueprint, with where each one lives.
 
 | # | Module | Backend | Frontend | Status |
 |---|---|---|---|---|
-| 01 | Merchant management (login, profile, access) | `contexts/identity` | `features/auth`, `features/merchant` | ✅ login, scope, `GET /merchant/me` · ⬜ profile edit |
+| 01 | Merchant management (login, profile, access) | `contexts/identity` | `features/auth`, `features/merchant` | ✅ login, scope, profile view + owner-only validated edit (audited) |
 | 02 | Transaction ledger (search, filters, detail) | `contexts/ledger` | `features/transactions` | ✅ |
 | 03 | Collection engine (status-separated totals, A vs B) | `contexts/analytics` | `features/collections` | ✅ `/collections/summary` + page |
-| 04 | Dynamic dashboard | `contexts/analytics` | `features/dashboard` | ✅ |
+| 04 | Dynamic dashboard | `contexts/analytics` | `features/dashboard` | ✅ incl. high/low activity periods (`/analytics/activity`) |
 | 05 | Alerts and recommendations | `contexts/alerts` | `features/alerts` | ✅ 4 rules, dedupe, transitions, page, dashboard panel |
-| 06 | Commercial growth simulator (+15%) | `contexts/simulation` | `features/simulator` | ✅ API, scenario audit, page with assumptions |
-| ★ | Insights (Beta-Binomial decline signal) | `contexts/analytics` | `features/insights` | ⬜ stretch |
+| 06 | Commercial growth simulator (+15%) | `contexts/simulation` | `features/simulator` | ✅ API, scenario audit, page with assumptions · Scenario Lab (3 named scenarios, channel mix, exact bridge, goal solver) |
+| ★ | Collection Opportunity Radar (Beta-Binomial decline signal) | `contexts/analytics` | `features/insights` | ✅ |
+| ★ | Merchant Pulse (evidence-based brief on the dashboard) | `contexts/analytics` (`domain/pulse.py`) | `features/dashboard/PulseCard.tsx` | ✅ |
+| ★ | Customer loyalty intelligence (RFM, segments) + win-back radar | `contexts/customers` | `features/customers` | ✅ synthetic pseudonymous fixture only |
+| ★ | Loyalty Rewards Studio: programme rules, offer simulator (break-even), pilot points ledger | `contexts/loyalty` | `features/loyalty` | ✅ hypothetical programme, synthetic data |
 | — | Import, provenance, demo seed | `contexts/ledger`, `app/seed` | — | ✅ |
+| ★ | **Merchant file import** (CSV/XLSX preview, column mapping, row errors, idempotent, all-or-nothing, history) | `contexts/ledger` (`merchant_import.py`, `upload_reader.py`, `api/imports_router.py`) | `features/imports` | ✅ owner-only, audited |
+| ★ | **Public website** (product, features, how it works, security, FAQ, request-a-demo, legal drafts) | `contexts/public` | `features/site` | ✅ FR/AR, no invented figures or partners |
+| — | Administrator CLI (merchants, users, password reset, demo requests) | `app/ops/admin.py` | — | ✅ no web admin console |
+
+Complete / partial / externally dependent features: [`docs/FEATURE_STATUS.md`](docs/FEATURE_STATUS.md).
 
 Backend paths are relative to `src/backend/app/`; frontend paths to `src/frontend/src/`.
 
@@ -182,9 +204,11 @@ src/backend/
 |---|---|---|---|---|
 | **identity** | `model.py`: `User`, `Merchant`, `MerchantAccess`, `Role` | `ports.py`, `use_cases.py`: `Authenticate`, `ResolveScope`, `GetMe` | `security.py`: Argon2, JWT · `sql_repositories.py` | `router.py`: login, logout, `/merchant/me` |
 | **ledger** | `transaction.py`: `Transaction` · `row_parsing.py`: validation · `import_batch.py` | `ports.py`, `queries.py`: `SearchTransactions`, `GetTransaction` · `import_transactions.py` | `sql_transaction_repository.py` · `file_sources.py`: xlsx/csv | `router.py`: `/transactions` |
-| **analytics** | `kpis.py`: `compute_kpis`, `channel_mix`, `collection_series` · `period_comparison.py` | `get_dashboard.py`: `GetDashboard` · `get_collections.py`: `GetCollectionsSummary` | (reuses the ledger SQL repository) | `router.py`: `/analytics/dashboard` · `collections_router.py` endpoints: `/collections/summary` |
+| **analytics** | `kpis.py`: `compute_kpis`, `channel_mix`, `collection_series` · `period_comparison.py` · `activity.py` · `decline_signal.py` + `beta.py` | `get_dashboard.py`: `GetDashboard` · `get_collections.py`: `GetCollectionsSummary` · `get_insights.py`: `GetDeclineRadar`, `GetActivityProfile` | (reuses the ledger SQL repository) | `router.py`: `/analytics/dashboard` · `collections_router.py` endpoints: `/collections/summary` |
 | **alerts** | `alert.py`: `Alert` state machine · `rules.py`: `CollectionDropRule`, `DeclineSpikeRule`, `InactivityRule`, `GoalReachedRule` | `ports.py`, `evaluate_alerts.py`, `manage_alerts.py` | `sql_alert_repository.py` (dedupe on `dedupe_key`) | `router.py`: `/alerts` |
 | **simulation** | `growth.py`: `Baseline`, `Assumptions`, `simulate` · `scenario_run.py` | `run_simulation.py` | `sql_scenario_repository.py` (audit row) | `router.py`: `/simulations/growth` |
+| **loyalty** | `program.py`: rules, points · `simulator.py`: scenarios, break-even · `ledger.py`: idempotent accrual, summary | `use_cases.py`: programme, simulation, `AccruePilot`, ledger | `sql_repositories.py` (unique idempotency key) | `router.py`: `/loyalty/*` |
+| **customers** | `profiles.py`: RFM, segments, coverage · `winback.py`: return-gap baselines · `reengagement.py`: priority, suggestions, decisions | `use_cases.py`: overview, list, detail, re-engagement, `RecordDecision` | `sql_decision_repository.py` (append-only) | `router.py`: `/customers/*` |
 
 ⬜ marks files to create, listed with their exact paths in [`docs/TEAM_PLAN.md`](docs/TEAM_PLAN.md).
 `TODO(Person A)` comments in the code mark the same spots.
@@ -217,8 +241,8 @@ src/frontend/
 │   │   ├── collections/      ✅ CollectionsPage (period A vs B, status cards) · api.ts
 │   │   ├── alerts/           ✅ AlertsPage (tabs, detail, ack/resolve) · api.ts · SeverityBadge
 │   │   ├── simulator/        ✅ SimulatorPage (+15% default, assumptions) · api.ts
-│   │   ├── insights/         ⬜ placeholder (stretch)
-│   │   └── merchant/         ⬜ ProfilePage placeholder
+│   │   ├── insights/         ✅ InsightsPage (Collection Opportunity Radar) · api.ts
+│   │   └── merchant/         ✅ ProfilePage (owner-only edit, monthly goal)
 │   ├── components/
 │   │   ├── ui/index.tsx      Card, Button, Badge, Spinner, EmptyState, ErrorState
 │   │   ├── KpiCard.tsx · StatusBadge.tsx
@@ -234,14 +258,19 @@ src/frontend/
 
 | Route | Page | Backend endpoint |
 |---|---|---|
+| `/welcome` | `features/site/HomePage.tsx` (public; signed-out `/` redirects here) | `POST /public/demo-requests` |
+| `/legal/:doc` | `features/site/LegalPage.tsx` (`notice`, `privacy`, `terms`) | — |
 | `/login` | `features/auth/LoginPage.tsx` | `POST /auth/login` |
-| `/` | `features/dashboard/DashboardPage.tsx` | `GET /analytics/dashboard` |
+| `/` | `features/dashboard/DashboardPage.tsx` | `GET /analytics/dashboard`, `/analytics/activity`, `/insights/pulse` |
 | `/transactions` | `features/transactions/TransactionsPage.tsx` | `GET /transactions`, `GET /transactions/{id}` |
+| `/imports` | `features/imports/ImportsPage.tsx` | `POST /imports/preview`, `POST /imports`, `GET /imports` |
 | `/collections` | `features/collections/CollectionsPage.tsx` | `GET /collections/summary` |
 | `/alerts` | `features/alerts/AlertsPage.tsx` | `GET /alerts`, `POST /alerts/evaluate` |
 | `/simulator` | `features/simulator/SimulatorPage.tsx` | `POST /simulations/growth` |
-| `/insights` | `features/insights/InsightsPage.tsx` | ⬜ `GET /insights/decline` |
-| `/profile` | `features/merchant/ProfilePage.tsx` | `GET /merchant/me` · ⬜ `PATCH /merchant/me` |
+| `/insights` | `features/insights/InsightsPage.tsx` | `GET /insights/decline` |
+| `/profile` | `features/merchant/ProfilePage.tsx` | `GET /merchant/me` · `PATCH /merchant/me` |
+| `/customers` | `features/customers/CustomersPage.tsx` (tabs, drawer) | `/customers/*` |
+| `/loyalty` | `features/loyalty/LoyaltyPage.tsx` | `/loyalty/*` |
 
 ---
 
@@ -253,7 +282,8 @@ All under `/api/v1`. Every merchant endpoint is scoped server-side by `Depends(g
 |---|---|---|---|
 | POST | `/auth/login` · `/auth/logout` | identity | ✅ |
 | GET | `/merchant/me` | identity | ✅ |
-| PATCH | `/merchant/me` | identity | ⬜ |
+| GET | `/auth/history?limit` | identity | ✅ signed-in user's own login history (90 days) |
+| PATCH | `/merchant/me` | identity | ✅ owner-only, audited |
 | GET | `/transactions?date_from&date_to&status&channel&q&page&size` | ledger | ✅ |
 | GET | `/transactions/{id}` | ledger | ✅ |
 | GET | `/analytics/dashboard?date_from&date_to&granularity` | analytics | ✅ |
@@ -261,7 +291,24 @@ All under `/api/v1`. Every merchant endpoint is scoped server-side by `Depends(g
 | GET | `/alerts?state` | alerts | ✅ |
 | POST | `/alerts/evaluate` · `/alerts/{id}/acknowledge\|resolve` | alerts | ✅ |
 | POST | `/simulations/growth` | simulation | ✅ |
-| GET | `/insights/decline` | analytics | ⬜ stretch |
+| POST | `/simulations/lab` | simulation | ✅ conservative / base / ambitious, bridge, goal |
+| GET | `/analytics/activity?date_from&date_to` | analytics | ✅ |
+| GET | `/insights/decline?date_from&date_to` | analytics | ✅ |
+| GET | `/insights/pulse?date_from&date_to` | analytics | ✅ |
+| GET | `/customers/overview?window_days&date_from&date_to` | customers | ✅ |
+| GET | `/customers?segment&status&high_value&page&size&window_days` | customers | ✅ |
+| GET | `/customers/reengagement?include_hidden&window_days` | customers | ✅ |
+| GET | `/customers/{token}?window_days` | customers | ✅ (another merchant's token → 404) |
+| POST | `/customers/{token}/decisions` | customers | ✅ dismiss / snooze / contacted / clear, audited |
+| GET / PUT | `/loyalty/program` | loyalty | ✅ PUT owner-only, versioned, audited |
+| POST / GET | `/loyalty/simulations` | loyalty | ✅ low/base/high + break-even; every run stored |
+| POST | `/loyalty/ledger/accrue` | loyalty | ✅ owner-only pilot, idempotent |
+| GET | `/loyalty/ledger?page&size` | loyalty | ✅ summary + entries (masked customers) |
+| GET | `/reports/collections-summary` · `.pdf` · `.csv` `?date_from&date_to` | reports | ✅ aggregated, scoped, no-store, export audited |
+| POST | `/imports/preview?filename&mapping` (raw file body) | ledger | ✅ reads + validates, writes nothing |
+| POST | `/imports?filename&mapping` (raw file body) | ledger | ✅ owner-only, re-validates, all-or-nothing, audited |
+| GET | `/imports` | ledger | ✅ batches holding this merchant's rows (provenance) |
+| POST | `/public/demo-requests` | public | ✅ unauthenticated, validated, honeypot, 5/h/IP |
 
 ---
 
@@ -280,6 +327,7 @@ Run these from the repository root.
 | `make lint` | ruff + tsc |
 | `make gen-api` | regenerate frontend API types from the FastAPI schema (no server needed) |
 | `make logs` | follow API container logs |
+| `python -m app.ops.admin …` | create merchants/users, reset a password, list demo requests ([OPERATIONS §5](docs/OPERATIONS.md)) |
 
 ---
 
@@ -290,7 +338,13 @@ Run these from the repository root.
 | [`docs/TEAM_PLAN.md`](docs/TEAM_PLAN.md) | you start the day, or finish a task and need the next one |
 | [`docs/architecture.md`](docs/architecture.md) | you add code: diagrams, dependency rule, DI, data model, recipes |
 | [`docs/metric_definitions.md`](docs/metric_definitions.md) | you touch any number shown to the merchant |
-| [`docs/demo_runbook.md`](docs/demo_runbook.md) | you rehearse or present |
+| [`docs/AUTH_SPEC.md`](docs/AUTH_SPEC.md) | you touch login, sessions, roles, login history or the cross-site guard |
+| [`docs/CEO_PAY_REVIEW.md`](docs/CEO_PAY_REVIEW.md) | you want the critical review, scorecard and backlog |
+| [`docs/demo_runbook.md`](docs/demo_runbook.md) | you set up the demo, rehearse or present |
+| [`docs/FEATURE_STATUS.md`](docs/FEATURE_STATUS.md) | you need to know what is complete, partial or depends on partners |
+| [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) | you use the app as a merchant or administrator |
+| [`docs/OPERATIONS.md`](docs/OPERATIONS.md) | you deploy, configure production, back up or manage accounts |
+| [`docs/SECURITY_REVIEW.md`](docs/SECURITY_REVIEW.md) | you need the security controls, fixes and remaining risks |
 | [`docs/blueprint.pdf`](docs/blueprint.pdf) | you need the official scope, rubric or rationale |
 
 ---
@@ -324,16 +378,38 @@ Run these from the repository root.
 ## 11. Data and security policy
 
 - Synthetic data only. There is no live payment processing and no SATIM or bank connectivity.
+  Merchants add data by **file import** only (`data_origin=merchant_upload`), never by a live feed.
+- Uploads: 5 MB / 50,000 rows, `.csv`/`.xlsx` only (magic bytes, zip-bomb and macro checks), rows
+  forced to the signed-in merchant, identical re-uploads skipped, conflicts refused, nothing written
+  unless every row is valid.
+- `APP_ENV=production` refuses to start with development secrets, insecure cookies, the demo clock
+  or http origins, and hides Swagger. `make seed` refuses to wipe a production database.
+- The sign-in page shows the demo account only when `VITE_DEMO_MODE=true`.
 - No card PAN, CVV, PIN or OTP is ever stored.
 - Every row keeps its `source_batch_id`, and synthetic rows are tagged `data_origin=synthetic_demo`.
+- **Customer data.** The official 7-field schema has no customer identifier. An optional `customer_token`
+  exists only in the enriched synthetic fixture (`app/seed/customer_fixture.py`): random, pseudonymous,
+  merchant-scoped, never derived from card data. The importer refuses card-like values (digit-only or
+  12+ digit runs). No names, phones, emails, PAN, CVV, PIN or OTP. Without tokens the customer pages
+  say "unavailable" and merchant analytics continue normally. Audit entries mask tokens (`••••XXXX`).
 - Imports are all-or-nothing, with a row-level error report.
 - Tenant scope comes from the server-side access mapping, never from a client-supplied ID.
   Another merchant's record returns 404.
 - Passwords are hashed with Argon2. The session is a JWT in an httpOnly, SameSite=Lax cookie.
+- State-changing requests from a foreign `Origin` are refused (403); security headers on every response.
+- Reports are aggregated only, CSV cells are formula-neutralised, exports are audited without figures.
+- Failed logins are throttled: 5 per email+IP and 20 per IP in 15 minutes, then `429` with `Retry-After`
+  (in-memory, single process). Successful logins and profile edits are written to `audit_events`.
 
 ## 12. Tech stack and license
 
 **Backend:** FastAPI · SQLAlchemy 2 · Alembic · PostgreSQL 16 · Pydantic v2 · PyJWT · Argon2 · pytest · ruff · uv
 **Frontend:** React 19 · TypeScript 5 · Vite · Tailwind CSS 4 · TanStack Query · React Router · react-i18next (FR / AR, RTL) · Recharts
+
+**Design system:** adapted from [shadcn-fintech](https://github.com/abderrahimghazali/shadcn-fintech) (MIT) on shadcn/ui + Base UI:
+neutral OKLCH tokens with light/dark/system themes, Geist, inset collapsible sidebar, ⌘K command palette,
+`motion` animations (page transitions, staggered fade-up, sliding sheets; reduced-motion respected).
+Primitives live in `src/frontend/src/components/ui/*.tsx`, motion presets in `components/motion.tsx`,
+attribution in `src/frontend/THIRD_PARTY_NOTICES.md`.
 
 Licensed under [MIT](LICENSE).

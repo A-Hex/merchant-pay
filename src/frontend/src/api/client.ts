@@ -1,9 +1,12 @@
 /** Thin fetch wrapper. Cookies (httpOnly session) are sent automatically; never store tokens in JS. */
 export class ApiError extends Error {
   readonly status: number;
-  constructor(status: number, message: string) {
+  /** Machine-readable error code from the API body ({detail, code}), when present. */
+  readonly code: string | undefined;
+  constructor(status: number, message: string, code?: string) {
     super(message);
     this.status = status;
+    this.code = code;
   }
 }
 
@@ -19,19 +22,24 @@ export async function api<T>(path: string, { query, headers, ...init }: Options 
     if (Array.isArray(value)) value.forEach((v) => url.searchParams.append(key, String(v)));
     else url.searchParams.set(key, String(value));
   }
+  // A Blob/File body is sent raw (file uploads); everything else is JSON.
+  const isRaw = init.body instanceof Blob || init.body instanceof ArrayBuffer;
   const res = await fetch(url, {
     credentials: "include",
     ...init,
-    headers: { "Content-Type": "application/json", ...headers },
+    headers: { "Content-Type": isRaw ? "application/octet-stream" : "application/json", ...headers },
   });
   if (!res.ok) {
     let detail: unknown = res.statusText;
+    let code: string | undefined;
     try {
-      detail = (await res.json()).detail ?? detail;
+      const body = await res.json();
+      detail = body.detail ?? detail;
+      code = typeof body.code === "string" ? body.code : undefined;
     } catch {
       /* non-JSON error body */
     }
-    throw new ApiError(res.status, typeof detail === "string" ? detail : JSON.stringify(detail));
+    throw new ApiError(res.status, typeof detail === "string" ? detail : JSON.stringify(detail), code);
   }
   if (res.status === 204) return undefined as T;
   return (await res.json()) as T;

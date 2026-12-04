@@ -38,6 +38,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Login History
+         * @description The signed-in user's own authentication events. Never another user's, whatever the merchant.
+         */
+        get: operations["login_history_api_v1_auth_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/merchant/me": {
         parameters: {
             query?: never;
@@ -107,6 +127,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/analytics/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Activity */
+        get: operations["activity_api_v1_analytics_activity_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/collections/summary": {
         parameters: {
             query?: never;
@@ -116,6 +153,40 @@ export interface paths {
         };
         /** Collections Summary */
         get: operations["collections_summary_api_v1_collections_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/insights/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Decline */
+        get: operations["decline_api_v1_insights_decline_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/insights/pulse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Pulse */
+        get: operations["pulse_api_v1_insights_pulse_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -209,6 +280,290 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/simulations/lab": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Scenario Lab */
+        post: operations["scenario_lab_api_v1_simulations_lab_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Overview */
+        get: operations["overview_api_v1_customers_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/reengagement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reengagement */
+        get: operations["reengagement_api_v1_customers_reengagement_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Customers */
+        get: operations["list_customers_api_v1_customers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Customer Detail */
+        get: operations["customer_detail_api_v1_customers__token__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/{token}/decisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record Decision */
+        post: operations["record_decision_api_v1_customers__token__decisions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loyalty/program": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Program */
+        get: operations["get_program_api_v1_loyalty_program_get"];
+        /** Save Program */
+        put: operations["save_program_api_v1_loyalty_program_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loyalty/simulations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Simulations */
+        get: operations["list_simulations_api_v1_loyalty_simulations_get"];
+        put?: never;
+        /** Run Simulation */
+        post: operations["run_simulation_api_v1_loyalty_simulations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loyalty/ledger/accrue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accrue */
+        post: operations["accrue_api_v1_loyalty_ledger_accrue_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loyalty/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ledger */
+        get: operations["ledger_api_v1_loyalty_ledger_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/collections-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preview */
+        get: operations["preview_api_v1_reports_collections_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/collections-summary.pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Pdf */
+        get: operations["pdf_api_v1_reports_collections_summary_pdf_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/collections-summary.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Csv */
+        get: operations["csv_api_v1_reports_collections_summary_csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Import
+         * @description Read and validate the file. Writes nothing.
+         */
+        post: operations["preview_import_api_v1_imports_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Imports
+         * @description Provenance: every batch that holds this merchant's transactions.
+         */
+        get: operations["list_imports_api_v1_imports_get"];
+        put?: never;
+        /**
+         * Run Import
+         * @description Re-validate server-side, then import every new row in one transaction, or nothing.
+         */
+        post: operations["run_import_api_v1_imports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/demo-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Demo Request */
+        post: operations["create_demo_request_api_v1_public_demo_requests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -236,6 +591,32 @@ export interface components {
             merchant_id: string;
             /** Role */
             role: string;
+        };
+        /** ActivityOut */
+        ActivityOut: {
+            period: components["schemas"]["PeriodOut"];
+            /** Accepted Count */
+            accepted_count: number;
+            /** Pattern Sufficient */
+            pattern_sufficient: boolean;
+            /** Min Accepted For Pattern */
+            min_accepted_for_pattern: number;
+            /** Min Days For Pattern */
+            min_days_for_pattern: number;
+            /** Weekdays */
+            weekdays: components["schemas"]["WeekdayActivityOut"][];
+            /** Hours */
+            hours: components["schemas"]["HourActivityOut"][];
+            /** Busiest Days */
+            busiest_days: components["schemas"]["DayActivityOut"][];
+            /** Quietest Days */
+            quietest_days: components["schemas"]["DayActivityOut"][];
+            /** Peak Weekday */
+            peak_weekday: number | null;
+            /** Quiet Weekday */
+            quiet_weekday: number | null;
+            /** Peak Hour */
+            peak_hour: number | null;
         };
         /** AlertOut */
         AlertOut: {
@@ -287,6 +668,11 @@ export interface components {
             /** Ticket Change */
             ticket_change: number;
         };
+        /**
+         * Availability
+         * @enum {string}
+         */
+        Availability: "available" | "no_customer_identifier" | "insufficient_history";
         /** BaselineOut */
         BaselineOut: {
             period: components["schemas"]["PeriodOut"];
@@ -298,6 +684,22 @@ export interface components {
             acceptance_share: number;
             average_ticket: components["schemas"]["MoneyOut"];
             gross_collection: components["schemas"]["MoneyOut"];
+        };
+        /**
+         * BaselineSource
+         * @enum {string}
+         */
+        BaselineSource: "personal" | "pooled";
+        /**
+         * BridgeStep
+         * @enum {string}
+         */
+        BridgeStep: "volume" | "mix" | "acceptance" | "ticket";
+        /** BucketOut */
+        BucketOut: {
+            /** Accepted Count */
+            accepted_count: number;
+            accepted_amount: components["schemas"]["MoneyOut"];
         };
         /**
          * ChangeKind
@@ -330,6 +732,46 @@ export interface components {
             accepted_amount: components["schemas"]["MoneyOut"];
             amount_share: components["schemas"]["RateOut"];
         };
+        /** CollectionsReportOut */
+        CollectionsReportOut: {
+            /** Merchant Id */
+            merchant_id: string;
+            /** Merchant Name */
+            merchant_name: string;
+            period: components["schemas"]["PeriodOut"];
+            previous_period: components["schemas"]["PeriodOut"];
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+            /**
+             * Currency
+             * @default DZD
+             */
+            currency: string;
+            /** Synthetic */
+            synthetic: boolean;
+            /** Provenance */
+            provenance: components["schemas"]["ReportProvenanceOut"][];
+            gross_collected: components["schemas"]["MoneyOut"];
+            /** Collected Change Pct */
+            collected_change_pct: number | null;
+            /** Collected Change Kind */
+            collected_change_kind: string;
+            /** Accepted Count */
+            accepted_count: number;
+            acceptance_rate: components["schemas"]["RateOut"];
+            average_ticket: components["schemas"]["MoneyOut"] | null;
+            /** Statuses */
+            statuses: components["schemas"]["ReportStatusOut"][];
+            /** Channels */
+            channels: components["schemas"]["ReportChannelOut"][];
+            /** Pdf Filename */
+            pdf_filename: string;
+            /** Csv Filename */
+            csv_filename: string;
+        };
         /** CollectionsSummaryOut */
         CollectionsSummaryOut: {
             period_a: components["schemas"]["PeriodOut"];
@@ -346,6 +788,242 @@ export interface components {
             acceptance_rate_b: components["schemas"]["RateOut"];
             /** By Status */
             by_status: components["schemas"]["StatusSummaryOut"][];
+        };
+        /**
+         * CustomerBookOut
+         * @description Context every customer response carries: window, coverage, rules, availability.
+         */
+        CustomerBookOut: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            window: components["schemas"]["PeriodOut"];
+            availability: components["schemas"]["Availability"];
+            /** Eligible Customers */
+            eligible_customers: number;
+            coverage: components["schemas"]["CustomerCoverageOut"];
+            pooled_baseline: components["schemas"]["ReturnBaselineOut"] | null;
+            high_value_threshold: components["schemas"]["MoneyOut"] | null;
+            rules: components["schemas"]["CustomerRulesOut"];
+        };
+        /** CustomerCoverageOut */
+        CustomerCoverageOut: {
+            /** Accepted In Window */
+            accepted_in_window: number;
+            /** Tokenised In Window */
+            tokenised_in_window: number;
+            share: components["schemas"]["RateOut"];
+            accepted_value_in_window: components["schemas"]["MoneyOut"];
+            tokenised_value_in_window: components["schemas"]["MoneyOut"];
+        };
+        /** CustomerDecisionIn */
+        CustomerDecisionIn: {
+            decision: components["schemas"]["Decision"];
+            /** Snooze Until */
+            snooze_until?: string | null;
+        };
+        /** CustomerDecisionOut */
+        CustomerDecisionOut: {
+            decision: components["schemas"]["Decision"];
+            /** Snooze Until */
+            snooze_until: string | null;
+            /**
+             * Decided At
+             * Format: date-time
+             */
+            decided_at: string;
+        };
+        /** CustomerDetailOut */
+        CustomerDetailOut: {
+            book: components["schemas"]["CustomerBookOut"];
+            customer: components["schemas"]["CustomerProfileOut"];
+            /** Statuses */
+            statuses: components["schemas"]["CustomerStatusCountOut"][];
+            /** Recent */
+            recent: components["schemas"]["CustomerTxOut"][];
+            decision: components["schemas"]["CustomerDecisionOut"] | null;
+        };
+        /** CustomerGroupOut */
+        CustomerGroupOut: {
+            /** Customers */
+            customers: number;
+            /** Transactions */
+            transactions: number;
+            accepted_value: components["schemas"]["MoneyOut"];
+        };
+        /** CustomerMonthOut */
+        CustomerMonthOut: {
+            /**
+             * Month Start
+             * Format: date
+             */
+            month_start: string;
+            /** Complete */
+            complete: boolean;
+            /** Active */
+            active: number;
+            /** New */
+            new: number;
+            /** Returning */
+            returning: number;
+        };
+        /** CustomerNewVsReturningOut */
+        CustomerNewVsReturningOut: {
+            period: components["schemas"]["PeriodOut"];
+            new: components["schemas"]["CustomerGroupOut"];
+            returning: components["schemas"]["CustomerGroupOut"];
+        };
+        /** CustomerOverviewOut */
+        CustomerOverviewOut: {
+            book: components["schemas"]["CustomerBookOut"];
+            repeat_rate: components["schemas"]["RateOut"];
+            /** Segments */
+            segments: components["schemas"]["CustomerSegmentRowOut"][];
+            /** Statuses */
+            statuses: components["schemas"]["CustomerStatusRowOut"][];
+            new_vs_returning: components["schemas"]["CustomerNewVsReturningOut"];
+            /** Monthly */
+            monthly: components["schemas"]["CustomerMonthOut"][];
+        };
+        /** CustomerPageOut */
+        CustomerPageOut: {
+            book: components["schemas"]["CustomerBookOut"];
+            /** Items */
+            items: components["schemas"]["CustomerProfileOut"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Size */
+            size: number;
+        };
+        /** CustomerProfileOut */
+        CustomerProfileOut: {
+            /** Token */
+            token: string;
+            /** Alias */
+            alias: string;
+            /**
+             * First Purchase
+             * Format: date
+             */
+            first_purchase: string;
+            /**
+             * Last Purchase
+             * Format: date
+             */
+            last_purchase: string;
+            /** Lifetime Purchases */
+            lifetime_purchases: number;
+            /** Recency Days */
+            recency_days: number;
+            /** Frequency */
+            frequency: number;
+            monetary: components["schemas"]["MoneyOut"];
+            segment: components["schemas"]["Segment"];
+            /** High Value */
+            high_value: boolean | null;
+            evidence: components["schemas"]["ReturnEvidenceOut"];
+        };
+        /** CustomerReengageEntryOut */
+        CustomerReengageEntryOut: {
+            customer: components["schemas"]["CustomerProfileOut"];
+            suggestion: components["schemas"]["Suggestion"];
+            /** Recheck On */
+            recheck_on: string | null;
+            decision: components["schemas"]["CustomerDecisionOut"] | null;
+            /** Hidden */
+            hidden: boolean;
+        };
+        /** CustomerReengagementOut */
+        CustomerReengagementOut: {
+            book: components["schemas"]["CustomerBookOut"];
+            /** Rule Version */
+            rule_version: string;
+            /** Entries */
+            entries: components["schemas"]["CustomerReengageEntryOut"][];
+            /** Hidden Count */
+            hidden_count: number;
+        };
+        /** CustomerRulesOut */
+        CustomerRulesOut: {
+            /** Segments Version */
+            segments_version: string;
+            /** Window Days */
+            window_days: number;
+            /** New Days */
+            new_days: number;
+            /** Loyal Min Tx */
+            loyal_min_tx: number;
+            /** Loyal Min Span Days */
+            loyal_min_span_days: number;
+            /** High Value Quantile */
+            high_value_quantile: number;
+            /** Min Customers */
+            min_customers: number;
+            /** Winback Version */
+            winback_version: string;
+            /** Min Personal Intervals */
+            min_personal_intervals: number;
+            /** Min Pooled Intervals */
+            min_pooled_intervals: number;
+            /** Watch Ratio */
+            watch_ratio: number;
+            /** At Risk Ratio */
+            at_risk_ratio: number;
+            /** Lapsed Ratio */
+            lapsed_ratio: number;
+            /** K Watch */
+            k_watch: number;
+            /** K Risk */
+            k_risk: number;
+            /** Watch Min Days */
+            watch_min_days: number;
+            /** At Risk Min Days */
+            at_risk_min_days: number;
+            /** Lapsed Min Days */
+            lapsed_min_days: number;
+        };
+        /** CustomerSegmentRowOut */
+        CustomerSegmentRowOut: {
+            /** Customers */
+            customers: number;
+            /** Transactions */
+            transactions: number;
+            accepted_value: components["schemas"]["MoneyOut"];
+            segment: components["schemas"]["Segment"];
+            value_share: components["schemas"]["RateOut"];
+        };
+        /** CustomerStatusCountOut */
+        CustomerStatusCountOut: {
+            status: components["schemas"]["TransactionStatus"];
+            /** Count */
+            count: number;
+            amount: components["schemas"]["MoneyOut"];
+        };
+        /** CustomerStatusRowOut */
+        CustomerStatusRowOut: {
+            /** Customers */
+            customers: number;
+            /** Transactions */
+            transactions: number;
+            accepted_value: components["schemas"]["MoneyOut"];
+            status: components["schemas"]["ReturnStatus"];
+        };
+        /** CustomerTxOut */
+        CustomerTxOut: {
+            /** Transaction Id */
+            transaction_id: string;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            amount: components["schemas"]["MoneyOut"];
+            channel: components["schemas"]["Channel"];
+            status: components["schemas"]["TransactionStatus"];
         };
         /** DashboardOut */
         DashboardOut: {
@@ -365,13 +1043,124 @@ export interface components {
          * DataOrigin
          * @enum {string}
          */
-        DataOrigin: "challenge_source" | "synthetic_demo";
+        DataOrigin: "challenge_source" | "synthetic_demo" | "merchant_upload";
+        /** DayActivityOut */
+        DayActivityOut: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            total: components["schemas"]["BucketOut"];
+        };
+        /**
+         * Decision
+         * @enum {string}
+         */
+        Decision: "dismiss" | "snooze" | "contacted" | "clear";
+        /** DeclineEstimateOut */
+        DeclineEstimateOut: {
+            observed: components["schemas"]["RateOut"];
+            declined_amount: components["schemas"]["MoneyOut"];
+            /** Posterior Alpha */
+            posterior_alpha: number;
+            /** Posterior Beta */
+            posterior_beta: number;
+            /** Mean */
+            mean: number;
+            /** Lower */
+            lower: number;
+            /** Upper */
+            upper: number;
+            /** Sufficient */
+            sufficient: boolean;
+        };
+        /** DeclineRadarOut */
+        DeclineRadarOut: {
+            period: components["schemas"]["PeriodOut"];
+            previous_period: components["schemas"]["PeriodOut"];
+            method: components["schemas"]["MethodOut"];
+            overall: components["schemas"]["DeclineSignalOut"];
+            /** Channels */
+            channels: components["schemas"]["DeclineSignalOut"][];
+        };
+        /** DeclineSignalOut */
+        DeclineSignalOut: {
+            channel: components["schemas"]["Channel"] | null;
+            current: components["schemas"]["DeclineEstimateOut"];
+            previous: components["schemas"]["DeclineEstimateOut"];
+            /** Probability Higher */
+            probability_higher: number;
+            verdict: components["schemas"]["Verdict"];
+        };
+        /** DemoRequestAck */
+        DemoRequestAck: {
+            /**
+             * Status
+             * @constant
+             */
+            status: "received";
+        };
+        /** DemoRequestIn */
+        DemoRequestIn: {
+            /** Name */
+            name: string;
+            /** Organization */
+            organization: string;
+            /** Email */
+            email: string;
+            /** Phone */
+            phone?: string | null;
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            /**
+             * Locale
+             * @default fr
+             * @enum {string}
+             */
+            locale: "fr" | "ar";
+            /** Consent */
+            consent: boolean;
+            /**
+             * Website
+             * @default
+             */
+            website: string;
+        };
+        /**
+         * EntryKind
+         * @enum {string}
+         */
+        EntryKind: "earn" | "expire" | "redeem" | "reverse" | "adjust";
         /** EvaluationOut */
         EvaluationOut: {
             /** Created */
             created: components["schemas"]["AlertOut"][];
             current_period: components["schemas"]["PeriodOut"];
             previous_period: components["schemas"]["PeriodOut"];
+        };
+        /**
+         * FactKind
+         * @enum {string}
+         */
+        FactKind: "money" | "count" | "ratio" | "probability" | "date" | "code";
+        /** FactOut */
+        FactOut: {
+            kind: components["schemas"]["FactKind"];
+            /** Value */
+            value: string | null;
+        };
+        /** FileInfoOut */
+        FileInfoOut: {
+            /** Delimiter */
+            delimiter: string | null;
+            /** Encoding */
+            encoding: string | null;
+            /** Sheet */
+            sheet: string | null;
         };
         /**
          * Granularity
@@ -382,6 +1171,80 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** HourActivityOut */
+        HourActivityOut: {
+            /** Hour */
+            hour: number;
+            total: components["schemas"]["BucketOut"];
+        };
+        /** ImportBatchOut */
+        ImportBatchOut: {
+            /** Batch Id */
+            batch_id: string;
+            /** Source Name */
+            source_name: string;
+            data_origin: components["schemas"]["DataOrigin"];
+            /**
+             * Imported At
+             * Format: date-time
+             */
+            imported_at: string;
+            /** Rows For Merchant */
+            rows_for_merchant: number;
+            /** Skipped Rows */
+            skipped_rows: number;
+            /** Merchant Upload */
+            merchant_upload: boolean;
+            /** Uploaded By Me */
+            uploaded_by_me: boolean;
+        };
+        /** ImportPreviewOut */
+        ImportPreviewOut: {
+            /** Source Name */
+            source_name: string;
+            file: components["schemas"]["FileInfoOut"];
+            /** Headers */
+            headers: string[];
+            /** Mapping */
+            mapping: {
+                [key: string]: string;
+            };
+            /** Required Fields */
+            required_fields: string[];
+            /** Optional Fields */
+            optional_fields: string[];
+            /** Missing Fields */
+            missing_fields: string[];
+            /** Total Rows */
+            total_rows: number;
+            /** New Rows */
+            new_rows: number;
+            /** Skipped Rows */
+            skipped_rows: number;
+            /** Error Count */
+            error_count: number;
+            /** Errors */
+            errors: components["schemas"]["RowErrorOut"][];
+            /** Sample */
+            sample: components["schemas"]["PreviewRowOut"][];
+            /** Previously Imported At */
+            previously_imported_at: string | null;
+            /** Can Import */
+            can_import: boolean;
+            /** Limits */
+            limits: {
+                [key: string]: number;
+            };
+        };
+        /** ImportResultOut */
+        ImportResultOut: {
+            /** Batch Id */
+            batch_id: string | null;
+            /** Imported Rows */
+            imported_rows: number;
+            /** Skipped Rows */
+            skipped_rows: number;
         };
         /** KpiOut */
         KpiOut: {
@@ -397,12 +1260,376 @@ export interface components {
             /** By Status */
             by_status: components["schemas"]["StatusTotalOut"][];
         };
+        /** LabBaselineOut */
+        LabBaselineOut: {
+            period: components["schemas"]["PeriodOut"];
+            /** Initiated */
+            initiated: number;
+            collection: components["schemas"]["MoneyOut"];
+            declined_amount: components["schemas"]["MoneyOut"];
+            /** Channels */
+            channels: components["schemas"]["LabChannelBaselineOut"][];
+        };
+        /** LabBridgeStepOut */
+        LabBridgeStepOut: {
+            step: components["schemas"]["BridgeStep"];
+            amount: components["schemas"]["MoneyOut"];
+        };
+        /** LabChannelBaselineOut */
+        LabChannelBaselineOut: {
+            channel: components["schemas"]["Channel"];
+            /** Initiated */
+            initiated: number;
+            /** Accepted */
+            accepted: number;
+            /** Declined */
+            declined: number;
+            /** Acceptance Share */
+            acceptance_share: number;
+            /** Decline Share */
+            decline_share: number;
+            average_ticket: components["schemas"]["MoneyOut"] | null;
+            accepted_amount: components["schemas"]["MoneyOut"];
+            declined_amount: components["schemas"]["MoneyOut"];
+        };
+        /** LabChannelProjectionOut */
+        LabChannelProjectionOut: {
+            channel: components["schemas"]["Channel"];
+            /** Volume */
+            volume: number;
+            /** Acceptance Share */
+            acceptance_share: number;
+            average_ticket: components["schemas"]["MoneyOut"];
+            collection: components["schemas"]["MoneyOut"];
+            declined_value: components["schemas"]["MoneyOut"];
+        };
+        /** LabIn */
+        LabIn: {
+            /** Baseline From */
+            baseline_from?: string | null;
+            /** Baseline To */
+            baseline_to?: string | null;
+            /** Scenarios */
+            scenarios: components["schemas"]["LabScenarioIn"][];
+        };
+        /** LabOut */
+        LabOut: {
+            baseline: components["schemas"]["LabBaselineOut"];
+            monthly_goal: components["schemas"]["MoneyOut"] | null;
+            goal_for_period: components["schemas"]["MoneyOut"] | null;
+            /** Scenarios */
+            scenarios: components["schemas"]["LabScenarioOut"][];
+        };
+        /** LabScenarioIn */
+        LabScenarioIn: {
+            /** Name */
+            name: string;
+            /**
+             * Volume Growth
+             * @default 0
+             */
+            volume_growth: number | string;
+            /**
+             * Acceptance Change
+             * @default 0
+             */
+            acceptance_change: number | string;
+            /**
+             * Ticket Change
+             * @default 0
+             */
+            ticket_change: number | string;
+            /** Shifts */
+            shifts?: components["schemas"]["LabShiftIn-Input"][];
+        };
+        /** LabScenarioOut */
+        LabScenarioOut: {
+            /** Name */
+            name: string;
+            /** Volume Growth */
+            volume_growth: number;
+            /** Acceptance Change */
+            acceptance_change: number;
+            /** Ticket Change */
+            ticket_change: number;
+            /** Shifts */
+            shifts: components["schemas"]["LabShiftIn-Output"][];
+            /** Transactions */
+            transactions: number;
+            collection: components["schemas"]["MoneyOut"];
+            delta: components["schemas"]["MoneyOut"];
+            /** Delta Pct */
+            delta_pct: number | null;
+            declined_value: components["schemas"]["MoneyOut"];
+            /** Bridge */
+            bridge: components["schemas"]["LabBridgeStepOut"][];
+            /** Channels */
+            channels: components["schemas"]["LabChannelProjectionOut"][];
+            /** Acceptance Capped */
+            acceptance_capped: components["schemas"]["Channel"][];
+            /** Required Volume Growth */
+            required_volume_growth: number | null;
+        };
+        /** LabShiftIn */
+        "LabShiftIn-Input": {
+            from_channel: components["schemas"]["Channel"];
+            to_channel: components["schemas"]["Channel"];
+            /** Share */
+            share: number | string;
+        };
+        /** LabShiftIn */
+        "LabShiftIn-Output": {
+            from_channel: components["schemas"]["Channel"];
+            to_channel: components["schemas"]["Channel"];
+            /** Share */
+            share: string;
+        };
+        /** LoginEventOut */
+        LoginEventOut: {
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            outcome: components["schemas"]["LoginOutcome"];
+            /** Ip */
+            ip: string;
+            /** Device */
+            device: string;
+        };
+        /** LoginHistoryOut */
+        LoginHistoryOut: {
+            /** Events */
+            events: components["schemas"]["LoginEventOut"][];
+            /** Failures Last 30 Days */
+            failures_last_30_days: number;
+            /** Previous Success */
+            previous_success: string | null;
+            /** Retention Days */
+            retention_days: number;
+        };
         /** LoginIn */
         LoginIn: {
             /** Email */
             email: string;
             /** Password */
             password: string;
+        };
+        /**
+         * LoginOutcome
+         * @enum {string}
+         */
+        LoginOutcome: "success" | "failure" | "throttled" | "logout";
+        /** LoyaltyAccrualOut */
+        LoyaltyAccrualOut: {
+            /** Program Version */
+            program_version: number;
+            /** Created Earn */
+            created_earn: number;
+            /** Created Expire */
+            created_expire: number;
+            /** Already Recorded */
+            already_recorded: number;
+        };
+        /** LoyaltyBaselineOut */
+        LoyaltyBaselineOut: {
+            window: components["schemas"]["PeriodOut"];
+            tokenised_sales: components["schemas"]["MoneyOut"];
+            /** Tokenised Transactions */
+            tokenised_transactions: number;
+            /** Customers */
+            customers: number;
+            average_ticket: components["schemas"]["MoneyOut"] | null;
+        };
+        /** LoyaltyBreakEvenOut */
+        LoyaltyBreakEvenOut: {
+            /** Name */
+            name: string;
+            /** Uplift */
+            uplift: number | null;
+            incremental_sales: components["schemas"]["MoneyOut"] | null;
+            /** Incremental Transactions */
+            incremental_transactions: number | null;
+            /** Reason */
+            reason: string | null;
+        };
+        /** LoyaltyEntryOut */
+        LoyaltyEntryOut: {
+            /** Customer */
+            customer: string;
+            kind: components["schemas"]["EntryKind"];
+            /** Points */
+            points: number;
+            /**
+             * Occurred On
+             * Format: date
+             */
+            occurred_on: string;
+            /** Source Transaction Id */
+            source_transaction_id: string | null;
+        };
+        /** LoyaltyLedgerOut */
+        LoyaltyLedgerOut: {
+            program: components["schemas"]["LoyaltyProgramOut"] | null;
+            summary: components["schemas"]["LoyaltyLedgerSummaryOut"] | null;
+            /** Entries */
+            entries: components["schemas"]["LoyaltyEntryOut"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Size */
+            size: number;
+        };
+        /** LoyaltyLedgerSummaryOut */
+        LoyaltyLedgerSummaryOut: {
+            /** Earned */
+            earned: number;
+            /** Expired */
+            expired: number;
+            /** Outstanding */
+            outstanding: number;
+            /** Customers With Balance */
+            customers_with_balance: number;
+            liability: components["schemas"]["MoneyOut"];
+            budget: components["schemas"]["MoneyOut"] | null;
+            liability_over_budget: components["schemas"]["MoneyOut"] | null;
+        };
+        /** LoyaltyProgramIn */
+        LoyaltyProgramIn: {
+            rules: components["schemas"]["LoyaltyRulesIn"];
+            /**
+             * Effective From
+             * Format: date
+             */
+            effective_from: string;
+        };
+        /** LoyaltyProgramOut */
+        LoyaltyProgramOut: {
+            /** Version */
+            version: number;
+            /**
+             * Effective From
+             * Format: date
+             */
+            effective_from: string;
+            /** Created At */
+            created_at: string | null;
+            rules: components["schemas"]["LoyaltyRulesOut"];
+        };
+        /** LoyaltyProgramStateOut */
+        LoyaltyProgramStateOut: {
+            program: components["schemas"]["LoyaltyProgramOut"] | null;
+        };
+        /** LoyaltyRulesIn */
+        LoyaltyRulesIn: {
+            /** Points Per 100 Dzd */
+            points_per_100_dzd: number;
+            /** Point Value Centimes */
+            point_value_centimes: number;
+            /**
+             * Min Eligible Spend Centimes
+             * @default 0
+             */
+            min_eligible_spend_centimes: number;
+            /** Cap Points Per Customer */
+            cap_points_per_customer?: number | null;
+            /** Expiry Days */
+            expiry_days?: number | null;
+            /** Campaign Budget Centimes */
+            campaign_budget_centimes?: number | null;
+        };
+        /** LoyaltyRulesOut */
+        LoyaltyRulesOut: {
+            /** Points Per 100 Dzd */
+            points_per_100_dzd: number;
+            point_value: components["schemas"]["MoneyOut"];
+            min_eligible_spend: components["schemas"]["MoneyOut"];
+            /** Cap Points Per Customer */
+            cap_points_per_customer: number | null;
+            /** Expiry Days */
+            expiry_days: number | null;
+            campaign_budget: components["schemas"]["MoneyOut"] | null;
+            /** Reward Rate */
+            reward_rate: number;
+        };
+        /** LoyaltyScenarioIn */
+        LoyaltyScenarioIn: {
+            /** Name */
+            name: string;
+            /** Uplift */
+            uplift: number | string;
+            /** Redemption Rate */
+            redemption_rate: number | string;
+        };
+        /** LoyaltyScenarioResultOut */
+        LoyaltyScenarioResultOut: {
+            /** Name */
+            name: string;
+            /** Uplift */
+            uplift: number;
+            /** Redemption Rate */
+            redemption_rate: number;
+            incremental_sales: components["schemas"]["MoneyOut"];
+            /** Points Issued */
+            points_issued: number;
+            reward_liability: components["schemas"]["MoneyOut"];
+            reward_cost: components["schemas"]["MoneyOut"];
+            reward_cost_on_existing_sales: components["schemas"]["MoneyOut"];
+            campaign_cost: components["schemas"]["MoneyOut"];
+            total_cost: components["schemas"]["MoneyOut"];
+            gross_contribution: components["schemas"]["MoneyOut"] | null;
+            net_contribution: components["schemas"]["MoneyOut"] | null;
+            budget_exceeded_by: components["schemas"]["MoneyOut"] | null;
+        };
+        /** LoyaltySimulationIn */
+        LoyaltySimulationIn: {
+            rules: components["schemas"]["LoyaltyRulesIn"];
+            /** Scenarios */
+            scenarios: components["schemas"]["LoyaltyScenarioIn"][];
+            /** Gross Margin */
+            gross_margin?: number | string | null;
+            /**
+             * Campaign Cost Centimes
+             * @default 0
+             */
+            campaign_cost_centimes: number;
+            /**
+             * Window Days
+             * @default 90
+             */
+            window_days: number;
+        };
+        /** LoyaltySimulationOut */
+        LoyaltySimulationOut: {
+            /** Run Id */
+            run_id: number;
+            baseline: components["schemas"]["LoyaltyBaselineOut"];
+            rules: components["schemas"]["LoyaltyRulesOut"];
+            /** Gross Margin */
+            gross_margin: number | null;
+            /** Results */
+            results: components["schemas"]["LoyaltyScenarioResultOut"][];
+            /** Break Even */
+            break_even: components["schemas"]["LoyaltyBreakEvenOut"][];
+        };
+        /** LoyaltySimulationRunOut */
+        LoyaltySimulationRunOut: {
+            /** Id */
+            id: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Inputs */
+            inputs: {
+                [key: string]: unknown;
+            };
+            /** Results */
+            results: {
+                [key: string]: unknown;
+            };
         };
         /** MeOut */
         MeOut: {
@@ -427,6 +1654,38 @@ export interface components {
             /** Operating Days */
             operating_days: string[];
             monthly_goal: components["schemas"]["MoneyOut"] | null;
+        };
+        /**
+         * MerchantPatchIn
+         * @description Partial update: omitted fields are unchanged; monthly_goal_centimes=null clears the goal.
+         */
+        MerchantPatchIn: {
+            /** Display Name */
+            display_name?: string | null;
+            /** Category */
+            category?: string | null;
+            /** Operating Days */
+            operating_days?: ("sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat")[] | null;
+            /** Monthly Goal Centimes */
+            monthly_goal_centimes?: number | null;
+        };
+        /** MethodOut */
+        MethodOut: {
+            /**
+             * Name
+             * @default beta_binomial
+             */
+            name: string;
+            /** Prior Alpha */
+            prior_alpha: number;
+            /** Prior Beta */
+            prior_beta: number;
+            /** Credible Mass */
+            credible_mass: number;
+            /** Decision Probability */
+            decision_probability: number;
+            /** Min Attempts */
+            min_attempts: number;
         };
         /** MoneyOut */
         MoneyOut: {
@@ -453,6 +1712,21 @@ export interface components {
              */
             date_to: string;
         };
+        /** PreviewRowOut */
+        PreviewRowOut: {
+            /** Transaction Id */
+            transaction_id: string;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            amount: components["schemas"]["MoneyOut"];
+            channel: components["schemas"]["Channel"];
+            status: components["schemas"]["TransactionStatus"];
+            /** Category */
+            category: string;
+        };
         /** ProjectionOut */
         ProjectionOut: {
             /** Projected Count */
@@ -467,6 +1741,34 @@ export interface components {
             /** Delta Pct */
             delta_pct: number | null;
         };
+        /**
+         * PulseCode
+         * @enum {string}
+         */
+        PulseCode: "collection_up" | "collection_down" | "collection_stable" | "collection_new" | "no_activity" | "collection_drivers" | "declines" | "goal_reached" | "goal_on_track" | "goal_behind" | "goal_not_set";
+        /** PulseItemOut */
+        PulseItemOut: {
+            code: components["schemas"]["PulseCode"];
+            tone: components["schemas"]["Tone"];
+            /** Facts */
+            facts: {
+                [key: string]: components["schemas"]["FactOut"];
+            };
+            /** Evidence */
+            evidence: string | null;
+        };
+        /** PulseOut */
+        PulseOut: {
+            period: components["schemas"]["PeriodOut"];
+            previous_period: components["schemas"]["PeriodOut"];
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Items */
+            items: components["schemas"]["PulseItemOut"][];
+        };
         /** RateOut */
         RateOut: {
             /** Numerator */
@@ -476,6 +1778,88 @@ export interface components {
             /** Value */
             value: number | null;
         };
+        /** ReportChannelOut */
+        ReportChannelOut: {
+            channel: components["schemas"]["Channel"];
+            /** Count */
+            count: number;
+            count_share: components["schemas"]["RateOut"];
+            accepted_amount: components["schemas"]["MoneyOut"];
+            amount_share: components["schemas"]["RateOut"];
+        };
+        /** ReportProvenanceOut */
+        ReportProvenanceOut: {
+            origin: components["schemas"]["DataOrigin"];
+            /** Transactions */
+            transactions: number;
+        };
+        /** ReportStatusOut */
+        ReportStatusOut: {
+            status: components["schemas"]["TransactionStatus"];
+            /** Count */
+            count: number;
+            amount: components["schemas"]["MoneyOut"];
+            /** Previous Count */
+            previous_count: number;
+            previous_amount: components["schemas"]["MoneyOut"];
+        };
+        /** ReturnBaselineOut */
+        ReturnBaselineOut: {
+            source: components["schemas"]["BaselineSource"];
+            /** Median Days */
+            median_days: number;
+            /** Spread Days */
+            spread_days: number;
+            /** Intervals */
+            intervals: number;
+        };
+        /** ReturnEvidenceOut */
+        ReturnEvidenceOut: {
+            status: components["schemas"]["ReturnStatus"];
+            /**
+             * Last Purchase
+             * Format: date
+             */
+            last_purchase: string;
+            /** Gap Days */
+            gap_days: number;
+            /** Purchase Days */
+            purchase_days: number;
+            baseline: components["schemas"]["ReturnBaselineOut"] | null;
+            thresholds: components["schemas"]["ReturnThresholdsOut"] | null;
+            /** Ratio */
+            ratio: number | null;
+            /** Rule Version */
+            rule_version: string;
+        };
+        /**
+         * ReturnStatus
+         * @enum {string}
+         */
+        ReturnStatus: "normal" | "watch" | "at_risk" | "lapsed" | "insufficient_history" | "not_repeat";
+        /** ReturnThresholdsOut */
+        ReturnThresholdsOut: {
+            /** Watch Days */
+            watch_days: number;
+            /** At Risk Days */
+            at_risk_days: number;
+            /** Lapsed Days */
+            lapsed_days: number;
+        };
+        /** RowErrorOut */
+        RowErrorOut: {
+            /** Row Number */
+            row_number: number;
+            /** Field */
+            field: string;
+            /** Message */
+            message: string;
+        };
+        /**
+         * Segment
+         * @enum {string}
+         */
+        Segment: "new" | "one_time" | "active" | "loyal" | "at_risk" | "lapsed";
         /** SeriesPointOut */
         SeriesPointOut: {
             /**
@@ -520,6 +1904,7 @@ export interface components {
             assumptions: components["schemas"]["AssumptionsOut"];
             projection: components["schemas"]["ProjectionOut"];
             monthly_goal: components["schemas"]["MoneyOut"] | null;
+            goal_for_period: components["schemas"]["MoneyOut"] | null;
             goal_gap: components["schemas"]["MoneyOut"] | null;
         };
         /** StatusSummaryOut */
@@ -541,6 +1926,16 @@ export interface components {
             count: number;
             amount: components["schemas"]["MoneyOut"];
         };
+        /**
+         * Suggestion
+         * @enum {string}
+         */
+        Suggestion: "service_follow_up" | "general_offer" | "no_action_yet" | "low_priority_offer";
+        /**
+         * Tone
+         * @enum {string}
+         */
+        Tone: "positive" | "negative" | "neutral" | "info";
         /** TransactionOut */
         TransactionOut: {
             /** Transaction Id */
@@ -589,6 +1984,20 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /**
+         * Verdict
+         * @enum {string}
+         */
+        Verdict: "elevated" | "lower" | "no_clear_change" | "insufficient_data";
+        /** WeekdayActivityOut */
+        WeekdayActivityOut: {
+            /** Weekday */
+            weekday: number;
+            /** Occurrences */
+            occurrences: number;
+            total: components["schemas"]["BucketOut"];
+            average_amount_per_day: components["schemas"]["MoneyOut"] | null;
         };
     };
     responses: never;
@@ -648,6 +2057,37 @@ export interface operations {
             };
         };
     };
+    login_history_api_v1_auth_history_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginHistoryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     me_api_v1_merchant_me_get: {
         parameters: {
             query?: never;
@@ -690,9 +2130,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": {
-                    [key: string]: unknown;
-                };
+                "application/json": components["schemas"]["MerchantPatchIn"];
             };
         };
         responses: {
@@ -823,6 +2261,40 @@ export interface operations {
             };
         };
     };
+    activity_api_v1_analytics_activity_get: {
+        parameters: {
+            query?: {
+                date_from?: string | null;
+                date_to?: string | null;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     collections_summary_api_v1_collections_summary_get: {
         parameters: {
             query?: {
@@ -846,6 +2318,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CollectionsSummaryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decline_api_v1_insights_decline_get: {
+        parameters: {
+            query?: {
+                date_from?: string | null;
+                date_to?: string | null;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeclineRadarOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pulse_api_v1_insights_pulse_get: {
+        parameters: {
+            query?: {
+                date_from?: string | null;
+                date_to?: string | null;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PulseOut"];
                 };
             };
             /** @description Validation Error */
@@ -1012,6 +2552,649 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SimulationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    scenario_lab_api_v1_simulations_lab_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    overview_api_v1_customers_overview_get: {
+        parameters: {
+            query?: {
+                window_days?: number;
+                date_from?: string | null;
+                date_to?: string | null;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerOverviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reengagement_api_v1_customers_reengagement_get: {
+        parameters: {
+            query?: {
+                window_days?: number;
+                include_hidden?: boolean;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerReengagementOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_customers_api_v1_customers_get: {
+        parameters: {
+            query?: {
+                window_days?: number;
+                segment?: components["schemas"]["Segment"] | null;
+                status?: components["schemas"]["ReturnStatus"] | null;
+                high_value?: boolean | null;
+                page?: number;
+                size?: number;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerPageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    customer_detail_api_v1_customers__token__get: {
+        parameters: {
+            query?: {
+                window_days?: number;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_decision_api_v1_customers__token__decisions_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CustomerDecisionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerDecisionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_program_api_v1_loyalty_program_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoyaltyProgramStateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_program_api_v1_loyalty_program_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoyaltyProgramIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoyaltyProgramOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_simulations_api_v1_loyalty_simulations_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoyaltySimulationRunOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    run_simulation_api_v1_loyalty_simulations_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoyaltySimulationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoyaltySimulationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accrue_api_v1_loyalty_ledger_accrue_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoyaltyAccrualOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ledger_api_v1_loyalty_ledger_get: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoyaltyLedgerOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_api_v1_reports_collections_summary_get: {
+        parameters: {
+            query?: {
+                date_from?: string | null;
+                date_to?: string | null;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CollectionsReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pdf_api_v1_reports_collections_summary_pdf_get: {
+        parameters: {
+            query?: {
+                date_from?: string | null;
+                date_to?: string | null;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    csv_api_v1_reports_collections_summary_csv_get: {
+        parameters: {
+            query?: {
+                date_from?: string | null;
+                date_to?: string | null;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_import_api_v1_imports_preview_post: {
+        parameters: {
+            query: {
+                filename: string;
+                mapping?: string | null;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportPreviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_imports_api_v1_imports_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportBatchOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    run_import_api_v1_imports_post: {
+        parameters: {
+            query: {
+                filename: string;
+                mapping?: string | null;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_demo_request_api_v1_public_demo_requests_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DemoRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemoRequestAck"];
                 };
             };
             /** @description Validation Error */

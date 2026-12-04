@@ -18,6 +18,10 @@ class ImportBatch:
     data_origin: DataOrigin
     imported_at: datetime
     row_count: int
+    merchant_id: str | None = None  # set for merchant-facing uploads
+    uploaded_by: int | None = None
+    file_sha256: str | None = None
+    skipped_rows: int = 0
 
 
 @dataclass(frozen=True, slots=True)

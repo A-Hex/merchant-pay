@@ -1,8 +1,8 @@
-# Merchant Pay - common tasks. Run from the repository root.
+# CEO-Pay - common tasks. Run from the repository root.
 BACK := src/backend
 FRONT := src/frontend
 
-.PHONY: up down logs migrate seed reset-demo test lint gen-api dev-back dev-front install
+.PHONY: up down logs migrate seed reset-demo test lint gen-api dev-back dev-front dev-front-https certs install
 
 install:            ## install backend + frontend dependencies
 	cd $(BACK) && uv sync
@@ -40,3 +40,17 @@ dev-back:           ## run API locally with reload (needs `docker compose up -d 
 
 dev-front:          ## run the web app (http://localhost:5173)
 	cd $(FRONT) && npm run dev
+
+certs:              ## local TLS certificate for https://localhost (mkcert if installed, else self-signed)
+	mkdir -p certs
+	@if command -v mkcert >/dev/null; then \
+		mkcert -install && mkcert -cert-file certs/localhost.pem -key-file certs/localhost-key.pem localhost 127.0.0.1 ::1; \
+	else \
+		openssl req -x509 -newkey rsa:2048 -nodes -days 825 -subj "/CN=localhost" \
+			-addext "subjectAltName=DNS:localhost,IP:127.0.0.1,IP:::1" \
+			-keyout certs/localhost-key.pem -out certs/localhost.pem; \
+		echo "Self-signed certificate: the browser will warn once (Advanced > Accept). Install mkcert to avoid it."; \
+	fi
+
+dev-front-https:    ## run the web app on https://localhost:5173 (needs `make certs` once)
+	cd $(FRONT) && HTTPS=1 npm run dev
