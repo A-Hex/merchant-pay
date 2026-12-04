@@ -1,7 +1,8 @@
 import { EyeIcon, EyeOffIcon, LoaderCircleIcon, LockIcon, MailIcon } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { SITE } from "@/config/site";
 import { ApiError } from "@/api/client";
 import { Logo, LogoMark } from "@/components/Logo";
 import { containerVariants, itemVariants, motion } from "@/components/motion";
@@ -18,8 +19,10 @@ export function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
+  const [forgot, setForgot] = useState(false);
 
   const submit = (e: FormEvent) => {
+    login.reset();
     e.preventDefault();
     login.mutate({ email, password }, { onSuccess: () => navigate("/", { replace: true }) });
   };
@@ -59,7 +62,7 @@ export function LoginPage() {
               <InputGroup>
                 <InputGroupAddon align="inline-start"><MailIcon className="size-4 text-muted-foreground" /></InputGroupAddon>
                 <InputGroupInput id="email" type="email" autoComplete="username" required value={email}
-                  placeholder="nom@ceo-pay.dz" onChange={(e) => setEmail(e.target.value)} />
+                  placeholder="nom@exemple.dz" dir="ltr" onChange={(e) => setEmail(e.target.value)} />
               </InputGroup>
             </motion.div>
             <motion.div variants={itemVariants}>
@@ -93,8 +96,18 @@ export function LoginPage() {
               </Button>
             </motion.div>
           </form>
-          <motion.p variants={itemVariants} className="mt-6 text-center text-xs text-muted-foreground">
-            {t("auth.demoHint")}
+          <motion.div variants={itemVariants} className="mt-4">
+            <button type="button" className="text-sm text-muted-foreground underline-offset-4 hover:underline"
+              aria-expanded={forgot} onClick={() => setForgot((f) => !f)}>{t("auth.forgot")}</button>
+            {forgot && <p className="mt-2 rounded-lg bg-muted p-3 text-xs text-muted-foreground">{t("auth.forgotHelp")}</p>}
+          </motion.div>
+          {SITE.demoMode && (
+            <motion.p variants={itemVariants} className="mt-6 rounded-lg border border-dashed p-3 text-center text-xs text-muted-foreground">
+              {t("auth.demoHint")}
+            </motion.p>
+          )}
+          <motion.p variants={itemVariants} className="mt-6 text-center text-sm">
+            <Link to="/welcome" className="text-muted-foreground hover:text-foreground">{t("auth.backToSite")}</Link>
           </motion.p>
         </motion.div>
       </div>

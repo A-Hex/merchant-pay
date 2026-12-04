@@ -60,6 +60,11 @@ class ImportBatchRow(Base):
     data_origin: Mapped[str] = mapped_column(String(32))
     imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     row_count: Mapped[int] = mapped_column(Integer)
+    # merchant-facing uploads only (seed/workbook batches leave these empty)
+    merchant_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    uploaded_by: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    file_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    skipped_rows: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
 
 class TransactionRow(Base):
@@ -198,3 +203,18 @@ class LoginEventRow(Base):
     user_agent: Mapped[str] = mapped_column(String(300))
 
     __table_args__ = (Index("ix_login_events_user_time", "user_id", "occurred_at"),)
+
+
+class DemoRequestRow(Base):
+    """A request-a-demo message from the public website. Read by the team (see docs/OPERATIONS.md)."""
+
+    __tablename__ = "demo_requests"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String(120))
+    organization: Mapped[str] = mapped_column(String(160))
+    email: Mapped[str] = mapped_column(String(254))
+    phone: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    message: Mapped[str] = mapped_column(Text, default="")
+    locale: Mapped[str] = mapped_column(String(8), default="fr")
+    status: Mapped[str] = mapped_column(String(16), default="new")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

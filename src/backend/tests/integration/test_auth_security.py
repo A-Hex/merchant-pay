@@ -58,3 +58,10 @@ def test_dev_proxy_forwarded_host_counts_as_same_site(client):
     assert client.post(LOGIN, json=body, headers=via_proxy).status_code == 204
     spoof = {"Origin": "https://evil.example", "X-Forwarded-Host": "127.0.0.1:5173"}
     assert client.post(LOGIN, json=body, headers=spoof).status_code == 403  # header must match the Origin
+
+
+def test_origin_check_ignores_explicit_default_ports(client, seeded):
+    body = {"email": "one@test.dz", "password": "pw-one"}
+    r = client.post("/api/v1/auth/login", json=body,
+                    headers={"Host": "app.example.dz:443", "Origin": "https://app.example.dz"})
+    assert r.status_code == 204

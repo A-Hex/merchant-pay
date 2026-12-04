@@ -57,3 +57,8 @@ export type ScenarioLabIn = S["LabIn"];
 export type LabScenario = S["LabScenarioOut"];
 export type CollectionsReport = S["CollectionsReportOut"];
 export type LoginHistory = S["LoginHistoryOut"];
+
+export type ImportPreview = S["ImportPreviewOut"];
+export type ImportResult = S["ImportResultOut"];
+export type ImportBatch = S["ImportBatchOut"];
+export type DemoRequest = S["DemoRequestIn"];

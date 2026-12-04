@@ -88,6 +88,10 @@ def seed_alerts(s: Session) -> None:
 
 
 def main() -> None:
+    settings = get_settings()
+    if settings.is_production and "--i-understand-this-wipes-production" not in sys.argv:
+        raise SystemExit("Refusing to wipe a production database (APP_ENV=production).")
+    sys.argv = [a for a in sys.argv if a != "--i-understand-this-wipes-production"]
     source_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else get_settings().data_dir / "source"
     with _session_factory()() as s, s.begin():
         print("Wiping data...")

@@ -1,32 +1,72 @@
 {
-  "app": { "name": "CEO-Pay", "tagline": "Voyez vos encaissements. Comprenez votre performance. Décidez de la suite." },
+  "app": {
+    "name": "CEO-Pay",
+    "tagline": "Voyez vos encaissements. Comprenez votre performance. Décidez de la suite."
+  },
   "nav": {
-    "dashboard": "Tableau de bord", "transactions": "Transactions", "collections": "Encaissements",
-    "alerts": "Alertes", "simulator": "Simulateur", "insights": "Analyses", "profile": "Profil", "customers": "Clients", "loyalty": "Fidélité"
+    "dashboard": "Tableau de bord",
+    "transactions": "Transactions",
+    "collections": "Encaissements",
+    "alerts": "Alertes",
+    "simulator": "Simulateur",
+    "insights": "Analyses",
+    "profile": "Profil",
+    "customers": "Clients",
+    "loyalty": "Fidélité",
+    "imports": "Imports"
   },
   "auth": {
-    "unreachable": "Serveur injoignable : vérifiez que l'API est démarrée (make up).", "forbiddenOrigin": "Requête refusée par la protection inter-sites : ouvrez l'application depuis son adresse habituelle.", "serverError": "Le serveur a rencontré une erreur. Réessayez.",
-    "welcome": "Bon retour", "context": "CEO-Pay · solution Merchant Pay de l'équipe UMCBOT · défi FINOVIA × ENSM × SATIM · données synthétiques", "showPassword": "Afficher le mot de passe", "hidePassword": "Masquer le mot de passe",
-    "title": "Connexion à votre espace marchand", "email": "Adresse e-mail", "password": "Mot de passe",
-    "submit": "Se connecter", "error": "E-mail ou mot de passe incorrect",
-    "demoHint": "Compte démo : demo@ceo-pay.test / demo1234", "logout": "Déconnexion", "throttled": "Trop de tentatives échouées. Patientez 15 minutes avant de réessayer."
+    "unreachable": "Serveur injoignable. Vérifiez votre connexion et réessayez dans un instant.",
+    "forbiddenOrigin": "Requête refusée par la protection inter-sites : ouvrez l'application depuis son adresse habituelle.",
+    "serverError": "Le serveur a rencontré une erreur. Réessayez.",
+    "welcome": "Bon retour",
+    "context": "CEO-Pay · solution Merchant Pay de l'équipe UMCBOT · défi FINOVIA × ENSM × SATIM · données synthétiques",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "title": "Connexion à votre espace marchand",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "error": "E-mail ou mot de passe incorrect",
+    "demoHint": "Compte démo : demo@ceo-pay.test / demo1234",
+    "logout": "Déconnexion",
+    "throttled": "Trop de tentatives échouées. Patientez 15 minutes avant de réessayer.",
+    "forgot": "Mot de passe oublié ?",
+    "forgotHelp": "La réinitialisation en libre-service n'est pas encore activée : elle nécessite un service d'envoi d'e-mails configuré côté serveur. Contactez l'administrateur de votre espace, qui peut définir un nouveau mot de passe.",
+    "backToSite": "← Retour au site"
   },
   "filters": {
     "quick": "Périodes rapides",
-    "from": "Du", "to": "Au", "granularity": "Granularité", "day": "Jour", "week": "Semaine",
-    "month": "Mois", "last7": "7 j", "last30": "30 j", "last90": "90 j"
+    "from": "Du",
+    "to": "Au",
+    "granularity": "Granularité",
+    "day": "Jour",
+    "week": "Semaine",
+    "month": "Mois",
+    "last7": "7 j",
+    "last30": "30 j",
+    "last90": "90 j"
   },
   "kpi": {
-    "collected": "Encaissements acceptés", "acceptedCount": "Transactions acceptées",
-    "acceptanceRate": "Taux d'acceptation", "avgTicket": "Panier moyen",
-    "vsPrevious": "vs période précédente", "newActivity": "Nouvelle activité",
-    "noActivity": "Aucune activité", "basis": "{{num}} / {{den}} tentatives",
+    "collected": "Encaissements acceptés",
+    "acceptedCount": "Transactions acceptées",
+    "acceptanceRate": "Taux d'acceptation",
+    "avgTicket": "Panier moyen",
+    "vsPrevious": "vs période précédente",
+    "newActivity": "Nouvelle activité",
+    "noActivity": "Aucune activité",
+    "basis": "{{num}} / {{den}} tentatives",
     "collectedHelp": "Somme des transactions au statut Acceptée sur la période. Refusées, annulées et remboursées sont exclues."
   },
   "dashboard": {
-    "empty": "Aucune transaction sur cette période : choisissez une autre période (raccourcis 7 j / 30 j / 90 j) pour voir l'analyse.", "trend": "Évolution des encaissements acceptés", "channels": "Répartition par canal",
-    "statuses": "Répartition par statut", "byCount": "Nombre", "byAmount": "Montant accepté",
-    "openLedger": "Voir les transactions", "alerts": "Alertes ouvertes",
+    "empty": "Aucune transaction sur cette période : choisissez une autre période (raccourcis 7 j / 30 j / 90 j) pour voir l'analyse.",
+    "trend": "Évolution des encaissements acceptés",
+    "channels": "Répartition par canal",
+    "statuses": "Répartition par statut",
+    "byCount": "Nombre",
+    "byAmount": "Montant accepté",
+    "openLedger": "Voir les transactions",
+    "alerts": "Alertes ouvertes",
     "seeAllAlerts": "Toutes les alertes"
   },
   "alerts": {
@@ -38,25 +78,50 @@
       "INACTIVITY": "Inactivité",
       "GOAL_PROGRESS": "Objectif mensuel"
     },
-    "state": { "open": "Ouvertes", "acknowledged": "Acquittées", "resolved": "Résolues" },
-    "severity": { "critical": "Critique", "warning": "Vigilance", "info": "Information" },
-    "observed": "Valeur observée", "baseline": "Référence", "delta": "Écart",
-    "window": "Fenêtre analysée", "days": "jours",
+    "state": {
+      "open": "Ouvertes",
+      "acknowledged": "Acquittées",
+      "resolved": "Résolues"
+    },
+    "severity": {
+      "critical": "Critique",
+      "warning": "Vigilance",
+      "info": "Information"
+    },
+    "observed": "Valeur observée",
+    "baseline": "Référence",
+    "delta": "Écart",
+    "window": "Fenêtre analysée",
+    "days": "jours",
     "evidence": "Voir les transactions concernées",
-    "acknowledge": "Acquitter", "resolve": "Résoudre",
-    "evaluate": "Relancer l'analyse", "evaluating": "Analyse en cours…",
+    "acknowledge": "Acquitter",
+    "resolve": "Résoudre",
+    "evaluate": "Relancer l'analyse",
+    "evaluating": "Analyse en cours…",
     "evaluated": "{{count}} nouvelle(s) alerte(s).",
     "empty": "Aucune alerte dans cette vue.",
     "select": "Sélectionnez une alerte pour afficher son détail.",
     "method": "Comment cette alerte est calculée",
     "methodBody": "Chaque alerte indique la règle, la fenêtre analysée, la valeur observée et sa référence. Une alerte n'est créée qu'une fois par règle et par fenêtre."
   },
-  "status": { "accepted": "Acceptée", "declined": "Refusée", "cancelled": "Annulée", "refunded": "Remboursée" },
-  "channel": {
-    "pos": "TPE / POS", "ecommerce": "E-commerce", "mobile_app": "Application mobile",
-    "contactless": "Sans contact / NFC", "bank_transfer": "Virement bancaire"
+  "status": {
+    "accepted": "Acceptée",
+    "declined": "Refusée",
+    "cancelled": "Annulée",
+    "refunded": "Remboursée"
   },
-  "origin": { "challenge_source": "Source challenge", "synthetic_demo": "Démo synthétique" },
+  "channel": {
+    "pos": "TPE / POS",
+    "ecommerce": "E-commerce",
+    "mobile_app": "Application mobile",
+    "contactless": "Sans contact / NFC",
+    "bank_transfer": "Virement bancaire"
+  },
+  "origin": {
+    "challenge_source": "Source challenge",
+    "synthetic_demo": "Démo synthétique",
+    "merchant_upload": "Import du marchand"
+  },
   "collections": {
     "title": "Encaissements par statut",
     "periodA": "Période A (analysée)",
@@ -149,15 +214,30 @@
     "error": "La période de référence ne contient aucun encaissement accepté : choisissez une autre période."
   },
   "tx": {
-    "search": "Rechercher un ID de transaction…", "id": "ID", "date": "Date", "amount": "Montant",
-    "channel": "Canal", "status": "Statut", "category": "Catégorie", "origin": "Origine",
-    "batch": "Lot d'import", "detail": "Détail de la transaction", "empty": "Aucune transaction ne correspond aux filtres.",
-    "results": "{{count}} résultat(s)", "prev": "Précédent", "next": "Suivant",
-    "page": "Page {{page}} / {{pages}}", "reset": "Réinitialiser", "close": "Fermer"
+    "search": "Rechercher un ID de transaction…",
+    "id": "ID",
+    "date": "Date",
+    "amount": "Montant",
+    "channel": "Canal",
+    "status": "Statut",
+    "category": "Catégorie",
+    "origin": "Origine",
+    "batch": "Lot d'import",
+    "detail": "Détail de la transaction",
+    "empty": "Aucune transaction ne correspond aux filtres.",
+    "results": "{{count}} résultat(s)",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{page}} / {{pages}}",
+    "reset": "Réinitialiser",
+    "close": "Fermer"
   },
   "common": {
-    "loading": "Chargement…", "error": "Une erreur est survenue.", "retry": "Réessayer",
-    "todo": "Module en construction", "todoBody": "Cette page fait partie du plan d'équipe (docs/TEAM_PLAN.md)."
+    "loading": "Chargement…",
+    "error": "Une erreur est survenue.",
+    "retry": "Réessayer",
+    "todo": "Module en construction",
+    "todoBody": "Cette page fait partie du plan d'équipe (docs/TEAM_PLAN.md)."
   },
   "insights": {
     "title": "Radar des opportunités d'encaissement",
@@ -568,5 +648,442 @@
       "logout": "Déconnexion"
     },
     "note": "Seuls les événements de votre propre compte sont affichés ; conservés {{days}} jours. Les tentatives sur des adresses inexistantes ne sont pas enregistrées."
+  },
+  "imports": {
+    "title": "Importer des transactions",
+    "intro": "Ajoutez à votre registre les transactions exportées depuis votre portail bancaire, votre terminal de paiement ou votre logiciel de caisse. Le fichier est vérifié ligne par ligne avant tout enregistrement.",
+    "notLive": "Import de fichier uniquement : CEO-Pay n'est connecté ni à la SATIM, ni à une banque, ni à un acquéreur. Les données ne sont pas synchronisées automatiquement.",
+    "ownerOnly": "Seul le propriétaire du compte marchand peut importer des transactions. Vous pouvez vérifier un fichier et consulter l'historique.",
+    "step": {
+      "choose": "1. Choisir un fichier",
+      "check": "2. Vérification",
+      "confirm": "3. Import"
+    },
+    "drop": "Glissez-déposez un fichier .csv ou .xlsx ici",
+    "browse": "Parcourir…",
+    "limits": "5 Mo et 50 000 lignes au maximum",
+    "clear": "Retirer le fichier",
+    "upload": {
+      "unsupported_type": "Format non pris en charge : utilisez un fichier .csv ou .xlsx.",
+      "too_large": "Fichier trop volumineux (5 Mo au maximum). Découpez-le en plusieurs fichiers.",
+      "too_many_rows": "Plus de 50 000 lignes : découpez le fichier en plusieurs parties.",
+      "empty": "Le fichier est vide.",
+      "not_xlsx": "Ce fichier n'est pas un classeur .xlsx valide.",
+      "not_csv": "Ce fichier n'est pas un fichier texte CSV.",
+      "encoding": "Encodage non reconnu : enregistrez le CSV en UTF-8.",
+      "no_columns": "La première ligne doit contenir les noms de colonnes, séparés par des virgules ou des points-virgules.",
+      "duplicate_headers": "Deux colonnes portent le même nom : renommez-en une.",
+      "macros": "Les classeurs contenant des macros sont refusés par sécurité.",
+      "bad_mapping": "La correspondance des colonnes est invalide. Vérifiez vos choix.",
+      "generic": "Le fichier n'a pas pu être traité. Réessayez ou contactez le support."
+    },
+    "stats": {
+      "rows": "Lignes lues",
+      "new": "Nouvelles",
+      "skipped": "Déjà présentes",
+      "errors": "Erreurs"
+    },
+    "fileInfo": {
+      "csv": "CSV · séparateur « {{delimiter}} » · encodage {{encoding}}",
+      "sheet": "Classeur Excel · feuille « {{sheet}} »"
+    },
+    "alreadyImported": "Ce fichier identique a déjà été importé le {{date}}. Les lignes déjà présentes seront ignorées.",
+    "missing": "Colonnes obligatoires introuvables : {{fields}}. Indiquez-les ci-dessous.",
+    "mapping": {
+      "title": "Correspondance des colonnes",
+      "help": "Les colonnes sont reconnues automatiquement (en français ou en anglais). Corrigez une correspondance si nécessaire puis appliquez.",
+      "choose": "— Choisir une colonne —",
+      "none": "— Aucune —",
+      "apply": "Appliquer et revérifier"
+    },
+    "field": {
+      "transaction_id": "Identifiant de transaction",
+      "occurred_at": "Date et heure",
+      "amount": "Montant (DZD)",
+      "channel": "Canal",
+      "status": "Statut",
+      "merchant_id": "Identifiant marchand",
+      "category": "Catégorie",
+      "customer_token": "Jeton client pseudonyme"
+    },
+    "errors": {
+      "title": "Lignes à corriger ({{count}})",
+      "help": "Aucune ligne n'est importée tant qu'une erreur subsiste. Corrigez le fichier puis déposez-le à nouveau.",
+      "row": "Ligne",
+      "field": "Champ",
+      "problem": "Problème",
+      "more": "{{shown}} erreurs affichées sur {{total}}."
+    },
+    "rowError": {
+      "missing": "Valeur manquante",
+      "notNumber": "« {{value}} » n'est pas un montant valide",
+      "range": "Montant hors limites ({{value}}) : il doit être strictement positif",
+      "status": "Statut inconnu « {{value}} » (attendu : accepté, refusé, annulé, remboursé)",
+      "channel": "Canal inconnu « {{value}} » (attendu : TPE, e-commerce, mobile, sans contact, virement)",
+      "date": "Date non reconnue « {{value}} » (formats : AAAA-MM-JJ HH:MM ou JJ/MM/AAAA HH:MM)",
+      "ambiguous": "Montant ambigu « {{value}} » : écrivez-le sans séparateur de milliers (ex. 1234,50)",
+      "decimals": "Le montant « {{value}} » a plus de 2 décimales",
+      "otherMerchant": "Appartient au marchand « {{value}} » : vous ne pouvez importer que vos propres transactions",
+      "idFormat": "Identifiant invalide : 1 à 64 caractères (lettres, chiffres, . _ : / -)",
+      "duplicateRow": "Doublon de la ligne {{value}} dans ce fichier",
+      "idTaken": "Cet identifiant de transaction est déjà utilisé ; les identifiants doivent être uniques",
+      "conflict": "Déjà importée avec des valeurs différentes : l'historique n'est jamais écrasé",
+      "tooLong": "Plus de 100 caractères",
+      "token": "Jeton client invalide : utilisez un jeton aléatoire, jamais un numéro de carte ou de compte"
+    },
+    "sample": {
+      "title": "Aperçu des nouvelles transactions",
+      "note": "{{shown}} premières lignes sur {{total}} nouvelles."
+    },
+    "confirm": {
+      "ready": "{{count}} nouvelles transactions prêtes à être importées ({{skipped}} déjà présentes seront ignorées).",
+      "mapFirst": "Indiquez d'abord les colonnes obligatoires manquantes.",
+      "fixFirst": "Corrigez les lignes en erreur : rien n'est importé tant que le fichier n'est pas entièrement valide.",
+      "nothingNew": "Aucune nouvelle transaction : toutes les lignes sont déjà présentes dans votre registre.",
+      "button": "Importer {{count}} transactions",
+      "atomic": "L'import est tout ou rien : en cas d'incident, aucune ligne n'est enregistrée. Le serveur revérifie le fichier avant d'écrire."
+    },
+    "done": {
+      "title": "{{count}} transactions importées",
+      "nothing": "Aucune nouvelle transaction à importer",
+      "skipped": "{{count}} lignes déjà présentes ont été ignorées.",
+      "batch": "Lot d'import :",
+      "next": "Tableaux de bord, encaissements et rapports intègrent désormais ces transactions. Relancez l'évaluation des alertes pour les prendre en compte.",
+      "viewTx": "Voir les transactions",
+      "alerts": "Évaluer les alertes",
+      "again": "Importer un autre fichier"
+    },
+    "format": {
+      "title": "Format attendu",
+      "files": "Fichiers .csv (séparateur virgule, point-virgule ou tabulation ; UTF-8) ou .xlsx (première feuille, ou feuille « Transactions »).",
+      "required": "Colonnes obligatoires : identifiant de transaction, date et heure, montant, canal, statut.",
+      "optional": "Colonnes facultatives : identifiant marchand (doit être le vôtre), catégorie (sinon celle de votre profil).",
+      "dates": "Dates en heure locale du commerce (Africa/Algiers) : AAAA-MM-JJ HH:MM ou JJ/MM/AAAA HH:MM.",
+      "amounts": "Montants en DZD, sans séparateur de milliers, 2 décimales au plus (1500 ; 1500,50 ; 1500.50).",
+      "values": "Statuts : accepté, refusé, annulé, remboursé. Canaux : TPE, e-commerce, mobile, sans contact, virement.",
+      "rules": "Une ligne déjà importée à l'identique est ignorée ; une ligne en conflit bloque l'import. Aucune donnée de carte (PAN, CVV, PIN) n'est acceptée.",
+      "template": "Télécharger un modèle CSV"
+    },
+    "history": {
+      "title": "Historique et provenance",
+      "help": "Chaque transaction conserve son lot d'origine. Les lots de démonstration synthétique sont signalés.",
+      "empty": "Aucun lot pour ce marchand.",
+      "date": "Date",
+      "source": "Source",
+      "origin": "Origine",
+      "rows": "Lignes",
+      "skipped": "Ignorées",
+      "byYou": "· par vous"
+    }
+  },
+  "site": {
+    "meta": {
+      "title": "Intelligence financière pour les marchands"
+    },
+    "skip": "Aller au contenu",
+    "nav": {
+      "label": "Navigation du site",
+      "menu": "Menu",
+      "product": "Produit",
+      "features": "Fonctionnalités",
+      "how": "Fonctionnement",
+      "security": "Sécurité",
+      "faq": "FAQ",
+      "contact": "Contact"
+    },
+    "cta": {
+      "demo": "Demander une démonstration",
+      "signIn": "Se connecter",
+      "openApp": "Ouvrir mon espace"
+    },
+    "hero": {
+      "eyebrow": "Logiciel d'analyse pour marchands · conçu pour l'Algérie",
+      "title": "Voyez vos encaissements. Comprenez votre performance. Décidez de la suite.",
+      "subtitle": "CEO-Pay transforme les relevés de vos paiements électroniques en chiffres vérifiables, alertes expliquées et scénarios transparents — en français et en arabe.",
+      "note": "CEO-Pay est un logiciel d'analyse : il n'encaisse, ne détient ni ne transfère aucun fonds. Les données de démonstration sont synthétiques."
+    },
+    "flow": {
+      "label": "Schéma du fonctionnement",
+      "caption": "Schéma de principe — aucun chiffre réel n'est affiché sur cette page.",
+      "source": "Vos relevés de transactions",
+      "sourceBody": "Export CSV ou Excel de votre banque, TPE ou caisse",
+      "validate": "Vérification ligne par ligne",
+      "validateBody": "Import tout ou rien, doublons détectés, provenance conservée",
+      "analyse": "Indicateurs réconciliés",
+      "analyseBody": "Encaissé, refusé, annulé, remboursé — jamais mélangés",
+      "act": "Alertes et scénarios",
+      "actBody": "Chaque alerte montre ses preuves, chaque scénario ses hypothèses"
+    },
+    "product": {
+      "eyebrow": "Le produit",
+      "title": "Un poste de pilotage financier pour le commerçant",
+      "lead": "Les paiements électroniques produisent des données ; rares sont les commerces qui en tirent des décisions. CEO-Pay les rend lisibles.",
+      "see": {
+        "title": "Voir",
+        "body": "Un tableau de bord qui sépare l'argent encaissé des tentatives refusées, annulées ou remboursées, par période et par canal."
+      },
+      "understand": {
+        "title": "Comprendre",
+        "body": "Comparer deux périodes, repérer les heures creuses, suivre le taux de refus avec son incertitude — et sa méthode."
+      },
+      "decide": {
+        "title": "Décider",
+        "body": "Simuler un objectif de croissance à partir de vos propres données, avec des hypothèses visibles et modifiables."
+      }
+    },
+    "features": {
+      "eyebrow": "Fonctionnalités",
+      "title": "Ce que fait CEO-Pay aujourd'hui",
+      "lead": "Uniquement des fonctions disponibles dans l'application. Les intégrations futures sont présentées comme telles dans la FAQ.",
+      "ledger": {
+        "title": "Registre des transactions",
+        "body": "Recherche, filtres par statut, canal et période, pagination et fiche détaillée avec provenance."
+      },
+      "collections": {
+        "title": "Encaissements",
+        "body": "Montants séparés par statut et comparaison période A / période B, avec les définitions de calcul."
+      },
+      "alerts": {
+        "title": "Alertes expliquées",
+        "body": "Baisse d'encaissement, hausse des refus, inactivité, objectif atteint : chaque alerte cite ses chiffres."
+      },
+      "insights": {
+        "title": "Analyse des refus (bêta)",
+        "body": "Estimation bayésienne du taux de refus par canal, avec intervalle d'incertitude et taille d'échantillon minimale."
+      },
+      "simulator": {
+        "title": "Simulateur de croissance",
+        "body": "Scénarios prudent, central et ambitieux, pont de calcul exact et recherche d'objectif. Ce sont des projections, pas des promesses."
+      },
+      "reports": {
+        "title": "Rapports PDF et CSV",
+        "body": "Synthèse des encaissements agrégée, exportable et partageable, marquée « synthétique » lorsque c'est le cas."
+      },
+      "import": {
+        "title": "Import de fichiers",
+        "body": "CSV ou Excel avec aperçu, correspondance des colonnes, erreurs ligne par ligne et import tout ou rien."
+      },
+      "tenancy": {
+        "title": "Multi-marchand",
+        "body": "Chaque compte ne voit que les données de son commerce ; l'isolation est appliquée par le serveur."
+      }
+    },
+    "how": {
+      "eyebrow": "Fonctionnement",
+      "title": "De l'export brut à la décision, en quatre étapes",
+      "lead": "Pas d'installation de matériel, pas de connexion à vos comptes bancaires.",
+      "export": {
+        "title": "Exportez",
+        "body": "Téléchargez vos transactions depuis le portail de votre banque, votre terminal ou votre caisse (CSV ou Excel)."
+      },
+      "import": {
+        "title": "Importez",
+        "body": "Déposez le fichier : CEO-Pay reconnaît les colonnes, signale chaque ligne invalide et n'enregistre rien tant que tout n'est pas correct."
+      },
+      "analyse": {
+        "title": "Analysez",
+        "body": "Tableau de bord, encaissements, comparaisons de périodes et analyse des refus se mettent à jour."
+      },
+      "decide": {
+        "title": "Décidez",
+        "body": "Traitez les alertes, testez des scénarios et partagez un rapport agrégé."
+      },
+      "note": "Aujourd'hui, l'alimentation se fait par import de fichiers. Une connexion directe à la SATIM, à une banque ou à un acquéreur n'existe pas et nécessiterait un partenaire autorisé et un cadre réglementaire adapté."
+    },
+    "security": {
+      "eyebrow": "Sécurité et confidentialité",
+      "title": "Des garde-fous vérifiables, pas des promesses",
+      "lead": "Les protections ci-dessous sont implémentées et testées dans le code de l'application.",
+      "noFunds": {
+        "title": "Aucun flux d'argent",
+        "body": "CEO-Pay ne traite, ne détient ni ne transfère de fonds. Ce n'est pas un service de paiement."
+      },
+      "noCards": {
+        "title": "Aucune donnée de carte",
+        "body": "Ni numéro de carte (PAN), ni CVV, ni PIN, ni OTP. L'import refuse les valeurs qui ressemblent à un numéro de carte."
+      },
+      "passwords": {
+        "title": "Mots de passe protégés",
+        "body": "Hachage Argon2, limitation des tentatives de connexion et historique des connexions consultable par l'utilisateur."
+      },
+      "isolation": {
+        "title": "Isolation des marchands",
+        "body": "Le périmètre de chaque requête est déterminé côté serveur ; les données d'un autre commerce sont introuvables."
+      },
+      "sessions": {
+        "title": "Sessions sécurisées",
+        "body": "Cookie httpOnly et SameSite, refus des requêtes provenant d'autres sites, en-têtes de sécurité sur chaque réponse."
+      },
+      "audit": {
+        "title": "Traçabilité",
+        "body": "Connexions, modifications du profil, imports et exports de rapports sont journalisés, sans les montants."
+      },
+      "honesty": "Aucune certification ni agrément n'est revendiqué. Un audit de sécurité indépendant et une revue juridique sont prévus avant toute mise en production avec des données réelles."
+    },
+    "faq": {
+      "eyebrow": "Questions fréquentes",
+      "title": "Ce qu'il faut savoir",
+      "what": {
+        "q": "Qu'est-ce que CEO-Pay ?",
+        "a": "Un logiciel en ligne d'analyse financière pour les commerçants : il organise vos transactions de paiement électronique et en tire des indicateurs, des alertes et des scénarios."
+      },
+      "payments": {
+        "q": "CEO-Pay encaisse-t-il des paiements ?",
+        "a": "Non. CEO-Pay n'est ni une passerelle de paiement, ni une banque, ni un acquéreur. Il ne traite, ne détient et ne transfère aucun fonds ; il analyse des relevés que vous lui fournissez."
+      },
+      "satim": {
+        "q": "Êtes-vous connectés à la SATIM ou aux banques ?",
+        "a": "Non. Aucune connexion directe n'existe aujourd'hui. Une telle intégration exigerait un partenaire autorisé, des accès officiels et une validation réglementaire ; elle n'est donc présentée que comme une perspective."
+      },
+      "data": {
+        "q": "Quelles données dois-je fournir ?",
+        "a": "Pour chaque transaction : un identifiant, la date et l'heure, le montant en DZD, le canal et le statut. Aucune donnée de carte et aucune donnée nominative de vos clients n'est nécessaire."
+      },
+      "formats": {
+        "q": "Quels formats de fichiers sont acceptés ?",
+        "a": "CSV (UTF-8, séparateur virgule ou point-virgule) et Excel .xlsx, jusqu'à 5 Mo et 50 000 lignes par fichier. Un modèle est téléchargeable dans l'application."
+      },
+      "synthetic": {
+        "q": "Les chiffres de la démonstration sont-ils réels ?",
+        "a": "Non. Les comptes de démonstration utilisent des données synthétiques générées pour l'occasion, signalées comme telles dans l'application et dans les rapports."
+      },
+      "insights": {
+        "q": "Une alerte signifie-t-elle une fraude ?",
+        "a": "Non. Les alertes et l'analyse des refus signalent des écarts statistiques à examiner. Elles affichent leurs chiffres, leur méthode et leurs limites ; elles ne constituent ni une preuve ni un diagnostic."
+      },
+      "security": {
+        "q": "Comment mes données sont-elles protégées ?",
+        "a": "Chaque marchand ne voit que ses propres données, les mots de passe sont hachés, les sessions sont protégées et les actions sensibles sont journalisées. Voir la section Sécurité ci-dessus."
+      },
+      "languages": {
+        "q": "Quelles langues sont disponibles ?",
+        "a": "Le français et l'arabe, avec une mise en page de droite à gauche complète pour l'arabe."
+      }
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Demander une démonstration",
+      "lead": "Laissez vos coordonnées : l'équipe vous recontacte pour présenter le produit sur des données de démonstration.",
+      "what": "Votre demande est enregistrée et traitée par l'équipe CEO-Pay. Nous n'utilisons ces informations que pour vous répondre.",
+      "reasons": {
+        "demo": "Une présentation guidée de l'application",
+        "pilot": "Un échange sur un pilote avec vos propres exports",
+        "questions": "Des réponses sur les données, la sécurité et les limites actuelles"
+      },
+      "direct": "Contact direct",
+      "form": {
+        "name": "Nom et prénom",
+        "organization": "Commerce ou organisation",
+        "email": "E-mail professionnel",
+        "phone": "Téléphone",
+        "message": "Message",
+        "messageHint": "Activité, nombre de points de vente, questions…",
+        "optional": "facultatif",
+        "consent": "J'accepte que ces informations soient utilisées pour me recontacter, conformément à la",
+        "submit": "Envoyer la demande",
+        "sentTitle": "Demande envoyée",
+        "sentBody": "Merci. Votre demande a bien été enregistrée ; l'équipe vous recontactera.",
+        "another": "Envoyer une autre demande",
+        "errors": {
+          "name": "Indiquez votre nom.",
+          "organization": "Indiquez votre commerce ou organisation.",
+          "email": "Saisissez une adresse e-mail valide.",
+          "phone": "Numéro de téléphone invalide.",
+          "consent": "Votre accord est nécessaire pour être recontacté.",
+          "tooMany": "Trop de demandes envoyées depuis cette connexion. Réessayez plus tard.",
+          "invalid": "Certains champs sont invalides. Vérifiez le formulaire.",
+          "server": "L'envoi a échoué. Réessayez dans un instant.",
+          "network": "Connexion impossible. Vérifiez votre réseau et réessayez."
+        }
+      }
+    },
+    "footer": {
+      "about": "Logiciel d'analyse financière pour les marchands. Ne traite, ne détient ni ne transfère aucun fonds.",
+      "product": "Produit",
+      "company": "Contact",
+      "legal": "Informations légales",
+      "disclaimer": "Les comptes de démonstration utilisent des données synthétiques. Aucune intégration SATIM ou bancaire n'est active."
+    },
+    "legal": {
+      "draft": "Document provisoire à faire valider par un conseil juridique avant toute mise en production.",
+      "toComplete": "À compléter par l'éditeur",
+      "notice": {
+        "title": "Mentions légales",
+        "entity": "Éditeur",
+        "address": "Adresse",
+        "registration": "Immatriculation",
+        "contact": "Contact",
+        "s1": {
+          "h": "Objet du service",
+          "p": "CEO-Pay est un logiciel d'analyse financière destiné aux commerçants. Il n'est ni un établissement de paiement, ni une banque, ni un acquéreur, et ne traite aucun flux financier."
+        },
+        "s2": {
+          "h": "Hébergement",
+          "p": "Les informations relatives à l'hébergeur sont communiquées par l'éditeur lors du déploiement en production."
+        },
+        "s3": {
+          "h": "Propriété intellectuelle",
+          "p": "Le code source de l'application est distribué sous licence MIT par ses contributeurs ; les composants tiers conservent leurs propres licences."
+        }
+      },
+      "privacy": {
+        "title": "Politique de confidentialité",
+        "s1": {
+          "h": "Données traitées",
+          "p": "Compte utilisateur (adresse e-mail, mot de passe haché), historique de connexion (date, adresse IP, type de navigateur), transactions importées par le marchand (identifiant, date, montant, canal, statut, catégorie) et demandes de démonstration envoyées via le site."
+        },
+        "s2": {
+          "h": "Données exclues",
+          "p": "Aucune donnée de carte (numéro, CVV, PIN, OTP) ni aucune donnée nominative des clients finaux n'est demandée ou conservée. L'import refuse les valeurs qui ressemblent à un numéro de carte."
+        },
+        "s3": {
+          "h": "Finalités",
+          "p": "Fournir le service d'analyse au marchand, sécuriser l'accès (prévention des intrusions, journal de connexion) et répondre aux demandes de contact."
+        },
+        "s4": {
+          "h": "Durées de conservation",
+          "p": "L'historique de connexion est conservé 90 jours. Les transactions importées sont conservées pendant la durée du service ou jusqu'à demande de suppression par le marchand."
+        },
+        "s5": {
+          "h": "Accès et cloisonnement",
+          "p": "Chaque marchand n'accède qu'à ses propres données ; ce cloisonnement est appliqué par le serveur. Les données ne sont ni vendues ni partagées à des fins publicitaires."
+        },
+        "s6": {
+          "h": "Cadre légal",
+          "p": "Le traitement doit respecter la réglementation algérienne applicable à la protection des données à caractère personnel, notamment la loi n° 18-07 du 10 juin 2018. Les formalités requises sont à accomplir par l'éditeur avant la mise en production."
+        },
+        "s7": {
+          "h": "Vos droits",
+          "p": "Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à l'adresse de contact indiquée dans les mentions légales."
+        }
+      },
+      "terms": {
+        "title": "Conditions d'utilisation",
+        "s1": {
+          "h": "Service",
+          "p": "CEO-Pay fournit des outils d'analyse des transactions fournies par le marchand. Il ne réalise aucune opération de paiement."
+        },
+        "s2": {
+          "h": "Compte",
+          "p": "Le marchand est responsable de la confidentialité de ses identifiants et des fichiers qu'il importe."
+        },
+        "s3": {
+          "h": "Exactitude des données",
+          "p": "Les indicateurs dépendent des données importées. Le marchand reste responsable de leur exactitude et de leur rapprochement avec ses relevés officiels."
+        },
+        "s4": {
+          "h": "Projections et alertes",
+          "p": "Les simulations sont des scénarios fondés sur des hypothèses, pas des prévisions garanties. Les alertes signalent des écarts statistiques et ne constituent ni un conseil financier ni une preuve de fraude."
+        },
+        "s5": {
+          "h": "Disponibilité",
+          "p": "Le service est fourni en l'état ; aucun niveau de service n'est garanti à ce stade."
+        },
+        "s6": {
+          "h": "Évolution",
+          "p": "Ces conditions sont provisoires et seront complétées avant toute offre commerciale."
+        }
+      }
+    }
   }
 }

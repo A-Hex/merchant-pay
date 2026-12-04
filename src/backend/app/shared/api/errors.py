@@ -7,6 +7,7 @@ from app.shared.domain.errors import (
     InvalidCredentials,
     InvalidStateTransition,
     NotFound,
+    PayloadTooLarge,
     TooManyAttempts,
 )
 
@@ -15,6 +16,7 @@ _STATUS = [
     (Forbidden, 403),
     (NotFound, 404),
     (InvalidStateTransition, 409),
+    (PayloadTooLarge, 413),
     (TooManyAttempts, 429),
     (DomainError, 422),
 ]
@@ -25,7 +27,8 @@ def register_error_handlers(app: FastAPI) -> None:
         code = next(c for t, c in _STATUS if isinstance(exc, t))
         headers = ({"Retry-After": str(exc.retry_after_seconds)}
                    if isinstance(exc, TooManyAttempts) else None)
-        return JSONResponse(status_code=code, content={"detail": str(exc), "code": type(exc).__name__},
+        error_code = getattr(exc, "code", None) or type(exc).__name__
+        return JSONResponse(status_code=code, content={"detail": str(exc), "code": error_code},
                             headers=headers)
 
     app.add_exception_handler(DomainError, handle)

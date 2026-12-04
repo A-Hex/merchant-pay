@@ -22,7 +22,7 @@ Break-even uplift u* = smallest u in [0, 10] with m x u x S >= r x P(u) x point_
 from __future__ import annotations
 
 from dataclasses import dataclass
-from decimal import ROUND_FLOOR, Decimal
+from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal
 
 from app.contexts.loyalty.domain.program import ProgramRules, apply_cap
 from app.shared.domain.errors import DomainError
@@ -136,7 +136,9 @@ def break_even(rules: ProgramRules, b: Baseline, s: Scenario, margin: Decimal | 
     while hi - lo > GRID_STEP:
         mid = (lo + hi) / 2
         lo, hi = (lo, mid) if gap(mid) >= 0 else (mid, hi)
-    return _be(s.name, hi.quantize(GRID_STEP), b)
+    # Report the smallest grid point that covers the costs: half-even rounding could land just below.
+    floor = hi.quantize(GRID_STEP, rounding=ROUND_FLOOR)
+    return _be(s.name, floor if gap(floor) >= 0 else hi.quantize(GRID_STEP, rounding=ROUND_CEILING), b)
 
 
 def _be(name: str, u: Decimal, b: Baseline) -> BreakEven:

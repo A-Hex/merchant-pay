@@ -52,6 +52,7 @@ from app.contexts.identity.infrastructure.sql_repositories import (
     SqlMerchantRepository,
     SqlUserRepository,
 )
+from app.contexts.ledger.application.merchant_import import AnalyzeUpload, CommitUpload, ListImports
 from app.contexts.ledger.application.queries import GetTransaction, SearchTransactions
 from app.contexts.ledger.infrastructure.sql_transaction_repository import SqlTransactionRepository
 from app.contexts.loyalty.application.use_cases import (
@@ -190,6 +191,23 @@ def get_search_transactions(repo=Depends(get_transaction_repository)) -> SearchT
 
 def get_get_transaction(repo=Depends(get_transaction_repository)) -> GetTransaction:
     return GetTransaction(repo)
+
+
+def get_upload_store(db: Session = Depends(get_db)) -> SqlTransactionRepository:
+    return SqlTransactionRepository(db)
+
+
+def get_analyze_upload(store=Depends(get_upload_store)) -> AnalyzeUpload:
+    return AnalyzeUpload(store)
+
+
+def get_commit_upload(store=Depends(get_upload_store),
+                      audit: SqlAuditLog = Depends(get_audit_log)) -> CommitUpload:
+    return CommitUpload(store, audit)
+
+
+def get_list_imports(store=Depends(get_upload_store)) -> ListImports:
+    return ListImports(store)
 
 
 # ---- analytics ----------------------------------------------------------------

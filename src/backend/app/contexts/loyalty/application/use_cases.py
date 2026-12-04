@@ -172,7 +172,9 @@ class AccruePilot:
         if program is None:
             raise NotFound("No loyalty programme configured")
         existing = self._ledger.entries(scope, program.version)
-        txs = self._reader.list_in_period(scope, DateRange(HISTORY_START, today + timedelta(days=1)))
+        # only transactions on/after the programme start can earn points: do not read older history
+        start = max(HISTORY_START, min(program.effective_from, today))
+        txs = self._reader.list_in_period(scope, DateRange(start, today + timedelta(days=1)))
         new = plan_accrual(program, txs, existing, today)
         self._ledger.add_all(scope, new)
         report = AccrualReport(program.version, sum(1 for e in new if e.kind.value == "earn"),

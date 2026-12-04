@@ -37,6 +37,14 @@ def _origin_of(url: str) -> str:
     return f"{parts.scheme}://{parts.netloc}".lower()
 
 
+def _strip_default_port(netloc: str) -> str:
+    """'app.example.dz:443' and 'app.example.dz' are the same site (also :80)."""
+    for port in (":443", ":80"):
+        if netloc.endswith(port):
+            return netloc[: -len(port)]
+    return netloc
+
+
 class SecurityMiddleware(BaseHTTPMiddleware):
     def __init__(self, app, allowed_origins: Iterable[str]) -> None:
         super().__init__(app)
@@ -46,11 +54,11 @@ class SecurityMiddleware(BaseHTTPMiddleware):
         if origin == "null":
             return False
         origin = _origin_of(origin)
-        hosts = {request.headers.get("host", "").lower()}
+        hosts = {_strip_default_port(request.headers.get("host", "").lower())}
         forwarded = request.headers.get("x-forwarded-host")
         if forwarded:
-            hosts.add(forwarded.split(",")[0].strip().lower())
-        return urlsplit(origin).netloc in hosts or origin in self._allowed
+            hosts.add(_strip_default_port(forwarded.split(",")[0].strip().lower()))
+        return _strip_default_port(urlsplit(origin).netloc) in hosts or origin in self._allowed
 
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
         origin = request.headers.get("origin")

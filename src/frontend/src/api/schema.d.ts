@@ -503,6 +503,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/imports/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Import
+         * @description Read and validate the file. Writes nothing.
+         */
+        post: operations["preview_import_api_v1_imports_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Imports
+         * @description Provenance: every batch that holds this merchant's transactions.
+         */
+        get: operations["list_imports_api_v1_imports_get"];
+        put?: never;
+        /**
+         * Run Import
+         * @description Re-validate server-side, then import every new row in one transaction, or nothing.
+         */
+        post: operations["run_import_api_v1_imports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/demo-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Demo Request */
+        post: operations["create_demo_request_api_v1_public_demo_requests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -982,7 +1043,7 @@ export interface components {
          * DataOrigin
          * @enum {string}
          */
-        DataOrigin: "challenge_source" | "synthetic_demo";
+        DataOrigin: "challenge_source" | "synthetic_demo" | "merchant_upload";
         /** DayActivityOut */
         DayActivityOut: {
             /**
@@ -1032,6 +1093,43 @@ export interface components {
             probability_higher: number;
             verdict: components["schemas"]["Verdict"];
         };
+        /** DemoRequestAck */
+        DemoRequestAck: {
+            /**
+             * Status
+             * @constant
+             */
+            status: "received";
+        };
+        /** DemoRequestIn */
+        DemoRequestIn: {
+            /** Name */
+            name: string;
+            /** Organization */
+            organization: string;
+            /** Email */
+            email: string;
+            /** Phone */
+            phone?: string | null;
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            /**
+             * Locale
+             * @default fr
+             * @enum {string}
+             */
+            locale: "fr" | "ar";
+            /** Consent */
+            consent: boolean;
+            /**
+             * Website
+             * @default
+             */
+            website: string;
+        };
         /**
          * EntryKind
          * @enum {string}
@@ -1055,6 +1153,15 @@ export interface components {
             /** Value */
             value: string | null;
         };
+        /** FileInfoOut */
+        FileInfoOut: {
+            /** Delimiter */
+            delimiter: string | null;
+            /** Encoding */
+            encoding: string | null;
+            /** Sheet */
+            sheet: string | null;
+        };
         /**
          * Granularity
          * @enum {string}
@@ -1070,6 +1177,74 @@ export interface components {
             /** Hour */
             hour: number;
             total: components["schemas"]["BucketOut"];
+        };
+        /** ImportBatchOut */
+        ImportBatchOut: {
+            /** Batch Id */
+            batch_id: string;
+            /** Source Name */
+            source_name: string;
+            data_origin: components["schemas"]["DataOrigin"];
+            /**
+             * Imported At
+             * Format: date-time
+             */
+            imported_at: string;
+            /** Rows For Merchant */
+            rows_for_merchant: number;
+            /** Skipped Rows */
+            skipped_rows: number;
+            /** Merchant Upload */
+            merchant_upload: boolean;
+            /** Uploaded By Me */
+            uploaded_by_me: boolean;
+        };
+        /** ImportPreviewOut */
+        ImportPreviewOut: {
+            /** Source Name */
+            source_name: string;
+            file: components["schemas"]["FileInfoOut"];
+            /** Headers */
+            headers: string[];
+            /** Mapping */
+            mapping: {
+                [key: string]: string;
+            };
+            /** Required Fields */
+            required_fields: string[];
+            /** Optional Fields */
+            optional_fields: string[];
+            /** Missing Fields */
+            missing_fields: string[];
+            /** Total Rows */
+            total_rows: number;
+            /** New Rows */
+            new_rows: number;
+            /** Skipped Rows */
+            skipped_rows: number;
+            /** Error Count */
+            error_count: number;
+            /** Errors */
+            errors: components["schemas"]["RowErrorOut"][];
+            /** Sample */
+            sample: components["schemas"]["PreviewRowOut"][];
+            /** Previously Imported At */
+            previously_imported_at: string | null;
+            /** Can Import */
+            can_import: boolean;
+            /** Limits */
+            limits: {
+                [key: string]: number;
+            };
+        };
+        /** ImportResultOut */
+        ImportResultOut: {
+            /** Batch Id */
+            batch_id: string | null;
+            /** Imported Rows */
+            imported_rows: number;
+            /** Skipped Rows */
+            skipped_rows: number;
         };
         /** KpiOut */
         KpiOut: {
@@ -1537,6 +1712,21 @@ export interface components {
              */
             date_to: string;
         };
+        /** PreviewRowOut */
+        PreviewRowOut: {
+            /** Transaction Id */
+            transaction_id: string;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            amount: components["schemas"]["MoneyOut"];
+            channel: components["schemas"]["Channel"];
+            status: components["schemas"]["TransactionStatus"];
+            /** Category */
+            category: string;
+        };
         /** ProjectionOut */
         ProjectionOut: {
             /** Projected Count */
@@ -1655,6 +1845,15 @@ export interface components {
             at_risk_days: number;
             /** Lapsed Days */
             lapsed_days: number;
+        };
+        /** RowErrorOut */
+        RowErrorOut: {
+            /** Row Number */
+            row_number: number;
+            /** Field */
+            field: string;
+            /** Message */
+            message: string;
         };
         /**
          * Segment
@@ -2865,6 +3064,138 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_import_api_v1_imports_preview_post: {
+        parameters: {
+            query: {
+                filename: string;
+                mapping?: string | null;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportPreviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_imports_api_v1_imports_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportBatchOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    run_import_api_v1_imports_post: {
+        parameters: {
+            query: {
+                filename: string;
+                mapping?: string | null;
+            };
+            header?: {
+                "x-merchant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_demo_request_api_v1_public_demo_requests_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DemoRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemoRequestAck"];
+                };
             };
             /** @description Validation Error */
             422: {

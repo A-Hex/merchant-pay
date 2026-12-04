@@ -1,5 +1,5 @@
 import {
-  ArrowLeftRightIcon, BellRingIcon, ChartAreaIcon, FlaskConicalIcon, GiftIcon, LayoutDashboardIcon, UsersIcon, WalletIcon,
+  ArrowLeftRightIcon, BellRingIcon, FileUpIcon, ChartAreaIcon, FlaskConicalIcon, GiftIcon, LayoutDashboardIcon, UsersIcon, WalletIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -10,6 +10,7 @@ export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     { to: "/transactions", key: "transactions", icon: <ArrowLeftRightIcon /> },
     { to: "/collections", key: "collections", icon: <WalletIcon /> },
     { to: "/alerts", key: "alerts", icon: <BellRingIcon /> },
+    { to: "/imports", key: "imports", icon: <FileUpIcon /> },
   ] },
   { label: "analyse", items: [
     { to: "/insights", key: "insights", icon: <ChartAreaIcon /> },
