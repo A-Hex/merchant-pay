@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Protocol
 
 from app.contexts.identity.domain.model import LoginEvent, Merchant, MerchantAccess, User
@@ -33,6 +34,8 @@ class TokenService(Protocol):
     def issue(self, user_id: int) -> str: ...
 
     def decode(self, token: str) -> int | None: ...
+
+    def issued_at(self, token: str) -> datetime | None: ...
 
 
 class LoginHistoryRepository(Protocol):

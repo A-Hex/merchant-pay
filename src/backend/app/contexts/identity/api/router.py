@@ -16,6 +16,7 @@ from app.container import (
     get_me_uc,
     get_record_login_event,
     get_scope,
+    get_session_started,
     get_token_service,
     get_update_merchant_profile,
 )
@@ -78,18 +79,21 @@ def login(body: LoginIn, request: Request, response: Response,
     ip = request.client.host if request.client else "unknown"
     agent = request.headers.get("user-agent", "")
     now = datetime.now(UTC)
-    wait = throttle.retry_after(body.email, ip)
-    if wait is not None:
+    attempt = throttle.acquire(body.email, ip)  # check + reserve atomically: bursts cannot overshoot
+    if (wait := attempt.retry_after) is not None:
         log.warning("login throttled ip=%s retry_after=%ss", ip, wait)
-        events.for_email(body.email, LoginOutcome.THROTTLED, ip, agent, now)
+        if throttle.first_refusal(body.email, ip, wait):  # one event per lockout, not per retry
+            events.for_email(body.email, LoginOutcome.THROTTLED, ip, agent, now)
         raise TooManyAttempts(wait)
     try:
         token = uc.execute(body.email, body.password)
-    except InvalidCredentials:
-        throttle.record_failure(body.email, ip)
+    except InvalidCredentials:  # the reservation stays counted as a failure
         events.for_email(body.email, LoginOutcome.FAILURE, ip, agent, now)
         raise
-    throttle.reset(body.email, ip)
+    except BaseException:
+        throttle.abandoned(body.email, ip, attempt)
+        raise
+    throttle.succeeded(body.email, ip, attempt)
     events.for_email(body.email, LoginOutcome.SUCCESS, ip, agent, now)
     response.set_cookie(SESSION_COOKIE, token, httponly=True, samesite="lax",
                         secure=settings.cookie_secure, max_age=settings.jwt_ttl_minutes * 60)
@@ -123,9 +127,10 @@ class LoginHistoryOut(BaseModel):
 @router.get("/auth/history", response_model=LoginHistoryOut)
 def login_history(limit: Annotated[int, Query(ge=1, le=100)] = 20,
                   user_id: int = Depends(get_current_user_id),
+                  session_started: datetime | None = Depends(get_session_started),
                   uc: GetLoginHistory = Depends(get_login_history_uc)) -> LoginHistoryOut:
     """The signed-in user's own authentication events. Never another user's, whatever the merchant."""
-    h = uc.execute(user_id, datetime.now(UTC), limit)
+    h = uc.execute(user_id, datetime.now(UTC), limit, session_started)
     return LoginHistoryOut(
         events=[LoginEventOut(occurred_at=e.occurred_at, outcome=e.outcome, ip=e.ip,
                               device=device_label(e.user_agent)) for e in h.events],

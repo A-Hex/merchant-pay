@@ -145,6 +145,12 @@ def get_current_user_id(request: Request, tokens=Depends(get_token_service)) -> 
     return user_id
 
 
+def get_session_started(request: Request, tokens=Depends(get_token_service)) -> datetime | None:
+    """When the current session signed in (the token's iat), or None without a valid session."""
+    token = request.cookies.get(SESSION_COOKIE)
+    return tokens.issued_at(token) if token else None
+
+
 def get_scope(
     user_id: int = Depends(get_current_user_id),
     x_merchant_id: str | None = Header(default=None),

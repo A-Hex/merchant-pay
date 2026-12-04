@@ -41,3 +41,16 @@ def test_summary_counts_recent_failures_and_finds_the_previous_login():
     assert r.failures_last_30_days == 2  # the 40-day-old failure is outside the window
     assert r.previous_success == NOW - timedelta(days=5)  # not the current session's login
     assert GetLoginHistory(FakeHistory([ev(S, 0)])).execute(1, NOW).previous_success is None
+
+
+def test_previous_success_reveals_a_sign_in_made_after_the_current_session():
+    owner_session = NOW - timedelta(hours=2)
+    events = [
+        LoginEvent(1, S, NOW - timedelta(hours=1), "6.6.6.6", "ua"),  # a stranger, after the owner
+        LoginEvent(1, S, owner_session, "10.0.0.1", "ua"),  # the owner's current session
+        ev(S, 3),
+    ]
+    r = GetLoginHistory(FakeHistory(events)).execute(1, NOW, session_started=owner_session)
+    assert r.previous_success == NOW - timedelta(hours=1)  # the stranger, not the owner's own login
+    r2 = GetLoginHistory(FakeHistory(events[1:])).execute(1, NOW, session_started=owner_session)
+    assert r2.previous_success == NOW - timedelta(days=3)  # no stranger: the login before this session

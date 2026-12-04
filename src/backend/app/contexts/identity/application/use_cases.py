@@ -151,20 +151,38 @@ class RecordLoginEvent:
 class LoginHistory:
     events: list[LoginEvent]
     failures_last_30_days: int
-    previous_success: datetime | None  # the login before the current session, to spot a stranger
+    previous_success: datetime | None  # newest sign-in OTHER than the current session's, to spot a stranger
+
+
+# The SUCCESS event is stamped just before the token is issued, and JWT `iat` is whole seconds.
+SESSION_MATCH_TOLERANCE = timedelta(seconds=2)
 
 
 class GetLoginHistory:
     def __init__(self, history: LoginHistoryRepository) -> None:
         self._history = history
 
-    def execute(self, user_id: int, now: datetime, limit: int = 20) -> LoginHistory:
+    def execute(self, user_id: int, now: datetime, limit: int = 20,
+                session_started: datetime | None = None) -> LoginHistory:
         window = self._history.recent(user_id, 500)  # retention keeps this small (90 days)
         since = now - timedelta(days=30)
-        successes = [e for e in window if e.outcome is LoginOutcome.SUCCESS]
+        successes = [e for e in window if e.outcome is LoginOutcome.SUCCESS]  # newest first
         return LoginHistory(
             events=window[:limit],
             failures_last_30_days=sum(1 for e in window if e.occurred_at >= since
                                       and e.outcome in (LoginOutcome.FAILURE, LoginOutcome.THROTTLED)),
-            previous_success=successes[1].occurred_at if len(successes) > 1 else None,
+            previous_success=_previous_success(successes, session_started),
         )
+
+
+def _previous_success(successes: list[LoginEvent], session_started: datetime | None) -> datetime | None:
+    """The newest sign-in that is not the one that started the current session.
+
+    Assuming the newest success IS the current session would hide a sign-in made by someone else
+    after this session began: that later sign-in is exactly what the owner needs to see.
+    """
+    if session_started is None:  # unknown session start: fall back to "the one before the newest"
+        return successes[1].occurred_at if len(successes) > 1 else None
+    own = next((e for e in successes if e.occurred_at <= session_started + SESSION_MATCH_TOLERANCE), None)
+    others = [e for e in successes if e is not own]
+    return others[0].occurred_at if others else None

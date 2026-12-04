@@ -173,7 +173,7 @@ def build_book(transactions: Iterable[Transaction], as_of: date,
         window_ps = [p for p in ps if window.contains(p.day)]
         evidence = return_status(days, as_of, pooled, winback_rules)
         span = (window_ps[-1].day - window_ps[0].day).days
-        if len(ps) == 1:
+        if len(set(days)) == 1:  # one visit ever (same-day purchases are one visit, as in win-back)
             segment = Segment.NEW if (as_of - ps[0].day).days < rules.new_days else Segment.ONE_TIME
         elif evidence.status is ReturnStatus.LAPSED:
             segment = Segment.LAPSED

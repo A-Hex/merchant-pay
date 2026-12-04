@@ -36,10 +36,9 @@ class CollectionsReport:
     collected_change: PeriodChange
     channels: list[ChannelShare]
     provenance: dict[DataOrigin, int]  # transactions per data origin in the period
-
-    @property
-    def synthetic(self) -> bool:
-        return self.provenance.get(DataOrigin.SYNTHETIC_DEMO, 0) > 0
+    # True when ANY transaction used by the report (current or comparison period) is synthetic, so an
+    # empty current period of a synthetic merchant is still labelled synthetic.
+    synthetic: bool = False
 
 
 def validate_period(period: DateRange) -> None:
@@ -69,6 +68,7 @@ def build_report(
         collected_change=compare(k.gross_collected.centimes, p.gross_collected.centimes),
         channels=channel_mix(cur),
         provenance=dict(Counter(t.data_origin for t in cur)),
+        synthetic=any(t.data_origin is DataOrigin.SYNTHETIC_DEMO for t in (*cur, *prev)),
     )
 
 
