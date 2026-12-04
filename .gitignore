@@ -16,6 +16,8 @@ dist/
 # Challenge workbook is not redistributed (drop it in data/source/ locally)
 data/source/*
 !data/source/.gitkeep
+# Local TLS certificates (make certs)
+certs/
 # Editors / OS
 .idea/
 .vscode/

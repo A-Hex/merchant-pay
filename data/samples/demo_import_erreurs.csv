@@ -1,0 +1,5 @@
+Transaction ID;Date;Montant;Canal;Statut
+ERR-0001;2026-09-14 09:12;abc;TPE;Accepté
+ERR-0002;2026-09-14;1,234;TPE;Accepté
+ERR-0003;31/31/2026;100;TPE;Accepté
+ERR-0004;2026-09-14;100;Pigeon voyageur;Accepté

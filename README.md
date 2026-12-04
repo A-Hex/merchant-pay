@@ -38,10 +38,15 @@ volumes, scripts and lockfiles keep working.
 
 ```bash
 make install                                          # backend (uv) + frontend (npm) dependencies
-make up seed                                          # Postgres + API on :8000, then load demo data
+make up seed                                          # Postgres + API on :8000, then WIPE + load demo data (first install only)
 cp src/frontend/.env.example src/frontend/.env.local  # freezes "today" at 2026-11-20 for the demo
 make dev-front                                        # web app on http://localhost:5173
 ```
+
+**HTTPS locally:** `make certs` once (uses [mkcert](https://github.com/FiloSottile/mkcert) if installed,
+otherwise a self-signed certificate the browser asks you to accept once), then `make dev-front-https`
+→ https://localhost:5173. Certificates go to `certs/` (git-ignored). Production TLS belongs on the
+reverse proxy: see [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
 
 | URL | What |
 |---|---|
@@ -57,7 +62,7 @@ reproducible; override `DEMO_TODAY` to evaluate against the real date.
 **Challenge workbook:** drop `Inventory_Report_Template.xlsx` into `data/source/` and run `make seed`
 again. The importer prints a row-by-row report if anything is invalid.
 
-### Demo accounts (synthetic data only, password `demo1234`)
+### Demo accounts (synthetic data only, password `demo1234`; local demo databases only, never production)
 
 | Email | Merchant | Use it to show |
 |---|---|---|
@@ -85,6 +90,11 @@ The six required modules from the blueprint, with where each one lives.
 | ★ | Customer loyalty intelligence (RFM, segments) + win-back radar | `contexts/customers` | `features/customers` | ✅ synthetic pseudonymous fixture only |
 | ★ | Loyalty Rewards Studio: programme rules, offer simulator (break-even), pilot points ledger | `contexts/loyalty` | `features/loyalty` | ✅ hypothetical programme, synthetic data |
 | — | Import, provenance, demo seed | `contexts/ledger`, `app/seed` | — | ✅ |
+| ★ | **Merchant file import** (CSV/XLSX preview, column mapping, row errors, idempotent, all-or-nothing, history) | `contexts/ledger` (`merchant_import.py`, `upload_reader.py`, `api/imports_router.py`) | `features/imports` | ✅ owner-only, audited |
+| ★ | **Public website** (product, features, how it works, security, FAQ, request-a-demo, legal drafts) | `contexts/public` | `features/site` | ✅ FR/AR, no invented figures or partners |
+| — | Administrator CLI (merchants, users, password reset, demo requests) | `app/ops/admin.py` | — | ✅ no web admin console |
+
+Complete / partial / externally dependent features: [`docs/FEATURE_STATUS.md`](docs/FEATURE_STATUS.md).
 
 Backend paths are relative to `src/backend/app/`; frontend paths to `src/frontend/src/`.
 
@@ -248,9 +258,12 @@ src/frontend/
 
 | Route | Page | Backend endpoint |
 |---|---|---|
+| `/welcome` | `features/site/HomePage.tsx` (public; signed-out `/` redirects here) | `POST /public/demo-requests` |
+| `/legal/:doc` | `features/site/LegalPage.tsx` (`notice`, `privacy`, `terms`) | — |
 | `/login` | `features/auth/LoginPage.tsx` | `POST /auth/login` |
 | `/` | `features/dashboard/DashboardPage.tsx` | `GET /analytics/dashboard`, `/analytics/activity`, `/insights/pulse` |
 | `/transactions` | `features/transactions/TransactionsPage.tsx` | `GET /transactions`, `GET /transactions/{id}` |
+| `/imports` | `features/imports/ImportsPage.tsx` | `POST /imports/preview`, `POST /imports`, `GET /imports` |
 | `/collections` | `features/collections/CollectionsPage.tsx` | `GET /collections/summary` |
 | `/alerts` | `features/alerts/AlertsPage.tsx` | `GET /alerts`, `POST /alerts/evaluate` |
 | `/simulator` | `features/simulator/SimulatorPage.tsx` | `POST /simulations/growth` |
@@ -292,6 +305,10 @@ All under `/api/v1`. Every merchant endpoint is scoped server-side by `Depends(g
 | POST | `/loyalty/ledger/accrue` | loyalty | ✅ owner-only pilot, idempotent |
 | GET | `/loyalty/ledger?page&size` | loyalty | ✅ summary + entries (masked customers) |
 | GET | `/reports/collections-summary` · `.pdf` · `.csv` `?date_from&date_to` | reports | ✅ aggregated, scoped, no-store, export audited |
+| POST | `/imports/preview?filename&mapping` (raw file body) | ledger | ✅ reads + validates, writes nothing |
+| POST | `/imports?filename&mapping` (raw file body) | ledger | ✅ owner-only, re-validates, all-or-nothing, audited |
+| GET | `/imports` | ledger | ✅ batches holding this merchant's rows (provenance) |
+| POST | `/public/demo-requests` | public | ✅ unauthenticated, validated, honeypot, 5/h/IP |
 
 ---
 
@@ -310,6 +327,7 @@ Run these from the repository root.
 | `make lint` | ruff + tsc |
 | `make gen-api` | regenerate frontend API types from the FastAPI schema (no server needed) |
 | `make logs` | follow API container logs |
+| `python -m app.ops.admin …` | create merchants/users, reset a password, list demo requests ([OPERATIONS §5](docs/OPERATIONS.md)) |
 
 ---
 
@@ -322,7 +340,11 @@ Run these from the repository root.
 | [`docs/metric_definitions.md`](docs/metric_definitions.md) | you touch any number shown to the merchant |
 | [`docs/AUTH_SPEC.md`](docs/AUTH_SPEC.md) | you touch login, sessions, roles, login history or the cross-site guard |
 | [`docs/CEO_PAY_REVIEW.md`](docs/CEO_PAY_REVIEW.md) | you want the critical review, scorecard and backlog |
-| [`docs/demo_runbook.md`](docs/demo_runbook.md) | you rehearse or present |
+| [`docs/demo_runbook.md`](docs/demo_runbook.md) | you set up the demo, rehearse or present |
+| [`docs/FEATURE_STATUS.md`](docs/FEATURE_STATUS.md) | you need to know what is complete, partial or depends on partners |
+| [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) | you use the app as a merchant or administrator |
+| [`docs/OPERATIONS.md`](docs/OPERATIONS.md) | you deploy, configure production, back up or manage accounts |
+| [`docs/SECURITY_REVIEW.md`](docs/SECURITY_REVIEW.md) | you need the security controls, fixes and remaining risks |
 | [`docs/blueprint.pdf`](docs/blueprint.pdf) | you need the official scope, rubric or rationale |
 
 ---
@@ -356,6 +378,13 @@ Run these from the repository root.
 ## 11. Data and security policy
 
 - Synthetic data only. There is no live payment processing and no SATIM or bank connectivity.
+  Merchants add data by **file import** only (`data_origin=merchant_upload`), never by a live feed.
+- Uploads: 5 MB / 50,000 rows, `.csv`/`.xlsx` only (magic bytes, zip-bomb and macro checks), rows
+  forced to the signed-in merchant, identical re-uploads skipped, conflicts refused, nothing written
+  unless every row is valid.
+- `APP_ENV=production` refuses to start with development secrets, insecure cookies, the demo clock
+  or http origins, and hides Swagger. `make seed` refuses to wipe a production database.
+- The sign-in page shows the demo account only when `VITE_DEMO_MODE=true`.
 - No card PAN, CVV, PIN or OTP is ever stored.
 - Every row keeps its `source_batch_id`, and synthetic rows are tagged `data_origin=synthetic_demo`.
 - **Customer data.** The official 7-field schema has no customer identifier. An optional `customer_token`
